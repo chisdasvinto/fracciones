@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Magical Pet Rescue! — Fun Fractions Game (Grades 5 &amp; 6)</title>
+  <meta name="description" content="Solve fractions, shoot magic beams to crack mystery eggs, and rescue & dress up 6 adorable magical pets!" />
+  <style>
+    :root {
+      --bg-cream: hsl(40, 65%, 97%);
+      --surface-white: hsl(0, 0%, 100%);
+      --surface-soft: hsl(36, 45%, 95%);
+
+      --ink-strong: hsl(234, 34%, 19%);
+      --ink-body: hsl(234, 20%, 38%);
+      --ink-muted: hsl(234, 14%, 56%);
+
+      --border-soft: hsl(34, 30%, 86%);
+      --border-strong: hsl(234, 22%, 78%);
+
+      --berry: hsl(340, 84%, 59%);
+      --berry-dark: hsl(340, 76%, 45%);
+      --berry-light: hsl(340, 90%, 95%);
+
+      --mint: hsl(160, 65%, 41%);
+      --mint-dark: hsl(160, 70%, 30%);
+      --mint-light: hsl(160, 66%, 92%);
+
+      --honey: hsl(39, 95%, 54%);
+      --honey-dark: hsl(33, 88%, 41%);
+      --honey-light: hsl(43, 96%, 91%);
+
+      --sky: hsl(203, 85%, 53%);
+      --sky-dark: hsl(205, 80%, 40%);
+      --sky-light: hsl(203, 90%, 93%);
+
+      --plum: hsl(266, 66%, 59%);
+      --plum-dark: hsl(266, 58%, 45%);
+      --plum-light: hsl(266, 78%, 94%);
+
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 10px 26px hsla(234, 35%, 20%, 0.07), 0 2px 6px hsla(234, 35%, 20%, 0.04);
+      --shadow-float: 0 16px 38px hsla(234, 35%, 20%, 0.13);
+
+      --font-rounded: 'Quicksand', 'Nunito', ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-rounded);
+      background: var(--bg-cream);
+      color: var(--ink-strong);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 12% 14%, hsla(340, 88%, 90%, 0.55) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, hsla(160, 72%, 88%, 0.55) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, hsla(42, 92%, 88%, 0.5) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    button, input { font-family: inherit; }
+    input { user-select: text; }
+
+    .app-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 14px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= CLEAN 2-TAB TOP BAR ================= */
+    .topbar {
+      background: var(--surface-white);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--berry-light);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .keeper-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-body);
+      background: var(--surface-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: var(--surface-soft);
+      color: var(--ink-body);
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--berry);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--berry-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.pulse-alert {
+      animation: tabPulse 1.1s ease-in-out infinite;
+    }
+
+    @keyframes tabPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .stat-gems { background: var(--sky-light); color: var(--sky-dark); }
+    .stat-treats { background: var(--berry-light); color: var(--berry-dark); }
+    .stat-stars { background: var(--honey-light); color: var(--honey-dark); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 2px solid var(--border-soft);
+      background: var(--surface-white);
+      cursor: pointer;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Tactile 3D Buttons */
+    .btn-3d {
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 12px 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    }
+    .btn-3d:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-3d:active:not(:disabled) { transform: translateY(3px); }
+    .btn-3d:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-berry { background: var(--berry); color: #fff; box-shadow: 0 4px 0 var(--berry-dark); }
+    .btn-berry:active:not(:disabled) { box-shadow: 0 1px 0 var(--berry-dark); }
+
+    .btn-mint { background: var(--mint); color: #fff; box-shadow: 0 4px 0 var(--mint-dark); }
+    .btn-mint:active:not(:disabled) { box-shadow: 0 1px 0 var(--mint-dark); }
+
+    .btn-honey { background: var(--honey); color: var(--ink-strong); box-shadow: 0 4px 0 var(--honey-dark); }
+    .btn-honey:active:not(:disabled) { box-shadow: 0 1px 0 var(--honey-dark); }
+
+    .btn-sky { background: var(--sky); color: #fff; box-shadow: 0 4px 0 var(--sky-dark); }
+    .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 var(--sky-dark); }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--ink-strong);
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 3px 0 var(--border-soft);
+    }
+
+    .view-section { display: none; animation: fadeIn 0.22s ease; }
+    .view-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= VIEW 1: SIMPLE VISUAL LEVEL MAP ================= */
+    .how-it-works-strip {
+      background: var(--surface-white);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+
+    .steps-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .step-chip {
+      background: var(--surface-soft);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .worlds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .world-card {
+      background: var(--surface-white);
+      border: 2.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .world-card.current-next {
+      border-color: var(--berry);
+      box-shadow: 0 0 0 4px hsla(340, 84%, 59%, 0.15), var(--shadow-card);
+    }
+
+    .world-card:not(.locked):hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-float);
+    }
+
+    .world-card.locked {
+      background: hsl(38, 25%, 95%);
+      opacity: 0.78;
+    }
+
+    .world-card.finale {
+      background: linear-gradient(180deg, hsl(44, 100%, 97%) 0%, hsl(340, 88%, 98%) 100%);
+      border-color: var(--honey);
+    }
+
+    .world-card-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .world-art {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .world-art svg { width: 72px; height: 72px; }
+
+    .world-card.current-next .world-art svg {
+      animation: eggWobble 2.2s ease-in-out infinite;
+      transform-origin: 50% 85%;
+    }
+
+    .world-level-lbl {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .world-title {
+      margin: 2px 0;
+      font-size: 1.18rem;
+      font-weight: 900;
+    }
+
+    .world-ops-pill {
+      display: inline-block;
+      background: var(--surface-soft);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-body);
+    }
+
+    /* ================= VIEW 2: UNIFIED SINGLE-COLUMN GAME STAGE ================= */
+    .game-stage-wrap {
+      max-width: 650px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* THE STAR: BIG EGG CRACKING ARENA */
+    .egg-nest-card {
+      background: linear-gradient(180deg, hsl(200, 80%, 94%) 0%, hsl(152, 52%, 91%) 100%);
+      border: 2.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .big-egg-holder {
+      width: 96px;
+      height: 96px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .big-egg-holder svg {
+      width: 92px;
+      height: 92px;
+      animation: eggWobble 2.8s ease-in-out infinite;
+      transform-origin: 50% 85%;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.1));
+    }
+
+    .big-egg-holder.hit svg {
+      animation: eggImpact 0.55s ease;
+    }
+
+    @keyframes eggWobble {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+    }
+
+    @keyframes eggImpact {
+      0% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+      25% { transform: scale(1.22) rotate(-12deg); filter: brightness(1.35); }
+      50% { transform: scale(1.15) rotate(12deg); }
+      75% { transform: scale(1.08) rotate(-6deg); }
+      100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+    }
+
+    .egg-status-col {
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .egg-speech {
+      display: inline-block;
+      background: var(--surface-white);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-weight: 900;
+      font-size: 0.84rem;
+      color: var(--berry-dark);
+      margin-bottom: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .crack-bar-outer {
+      width: 100%;
+      height: 18px;
+      background: hsla(0, 0%, 100%, 0.85);
+      border-radius: var(--radius-pill);
+      border: 2px solid #fff;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    .crack-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--honey), var(--berry));
+      border-radius: var(--radius-pill);
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .crack-count-lbl {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--ink-strong);
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* THE EQUATION & INTERACTIVE ANSWER CARD */
+    .math-arena-card {
+      background: var(--surface-white);
+      border: 2.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .arena-top-guide {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .guide-banner {
+      background: var(--plum-light);
+      color: var(--plum-dark);
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bounce-hand {
+      display: inline-block;
+      animation: handBounce 0.9s ease-in-out infinite;
+    }
+
+    @keyframes handBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .word-recipe-note {
+      background: var(--honey-light);
+      color: var(--ink-strong);
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* BIG EQUATION WITH INLINE ANSWER BOXES! */
+    .equation-box {
+      background: hsl(40, 55%, 98%);
+      border: 2px dashed var(--border-strong);
+      border-radius: 22px;
+      padding: 18px 16px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .equation-inline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .math-term {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      color: var(--ink-strong);
+      padding: 4px 8px;
+      border-radius: 14px;
+    }
+
+    .math-term.morphed {
+      background: var(--honey-light);
+      border: 2px solid var(--honey);
+      animation: cardFlip 0.45s ease;
+    }
+
+    @keyframes cardFlip {
+      0% { transform: rotateX(0deg) scale(1); }
+      50% { transform: rotateX(90deg) scale(1.12); }
+      100% { transform: rotateX(0deg) scale(1); }
+    }
+
+    .m-whole { font-size: 2.2rem; line-height: 1; }
+    .m-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+      font-size: 1.7rem;
+      min-width: 32px;
+    }
+    .m-num { padding: 0 5px 3px; }
+    .m-bar { width: 100%; height: 3.5px; background: var(--ink-strong); border-radius: 3px; }
+    .m-den { padding: 3px 5px 0; }
+
+    .m-op {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--berry-light);
+      color: var(--berry);
+      font-size: 1.8rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      transition: all 0.3s ease;
+    }
+    .m-op.flipped {
+      background: var(--mint-light);
+      color: var(--mint-dark);
+      transform: rotate(360deg) scale(1.1);
+    }
+
+    .m-eq { font-size: 1.9rem; font-weight: 900; color: var(--ink-muted); }
+
+    /* INLINE GLOWING [ ? ] ANSWER SLOTS RIGHT AFTER '=' */
+    .inline-answer-mold {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mold-boxes-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .slot-box {
+      width: 60px;
+      height: 50px;
+      border-radius: 13px;
+      border: 3px solid var(--border-strong);
+      background: var(--surface-white);
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--ink-strong);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .slot-box.whole-slot {
+      width: 58px;
+      height: 60px;
+      font-size: 1.75rem;
+    }
+
+    .slot-box.active-slot {
+      border-color: var(--berry);
+      background: hsl(340, 100%, 99%);
+      box-shadow: 0 0 0 4px hsla(340, 84%, 59%, 0.22);
+      transform: scale(1.05);
+    }
+
+    .slot-placeholder {
+      color: hsla(340, 80%, 58%, 0.55);
+      font-size: 1.3rem;
+    }
+
+    .slot-frac-col {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .slot-frac-bar {
+      width: 66px;
+      height: 4px;
+      background: var(--ink-strong);
+      border-radius: 3px;
+    }
+
+    .mold-tag {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .qmark-badge {
+      width: 54px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--sky-light);
+      border: 2.5px dashed var(--sky);
+      color: var(--sky-dark);
+      font-size: 1.75rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    /* HELPER SPELL CHIPS RIGHT INSIDE EQUATION */
+    .magic-helpers-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .helper-btn {
+      border: 2px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease;
+    }
+    .helper-btn:hover:not(:disabled) { transform: scale(1.04); }
+
+    .helper-flip {
+      background: var(--plum);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--plum-dark);
+    }
+    .helper-flip:disabled {
+      background: var(--mint-light);
+      color: var(--mint-dark);
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .helper-convert {
+      background: var(--honey);
+      color: var(--ink-strong);
+      box-shadow: 0 3px 0 var(--honey-dark);
+    }
+    .helper-convert:disabled {
+      background: var(--honey-light);
+      color: var(--honey-dark);
+      box-shadow: none;
+      cursor: default;
+    }
+
+    /* MECHANIC A: 4 COLORFUL BUBBLING POTION BOTTLES! */
+    .potions-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 540px) {
+      .potions-choice-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .potion-bottle-btn {
+      border: 2.5px solid var(--border-soft);
+      background: var(--surface-soft);
+      border-radius: 20px;
+      padding: 10px 6px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 4px 0 var(--border-soft);
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      position: relative;
+    }
+
+    .potion-bottle-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--berry);
+      background: #fff;
+    }
+
+    .potion-bottle-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border-soft);
+    }
+
+    .potion-bottle-btn.wrong-bottle {
+      opacity: 0.42;
+      pointer-events: none;
+      border-color: var(--berry);
+    }
+
+    .potion-bottle-btn.correct-bottle {
+      background: var(--mint-light);
+      border-color: var(--mint);
+      transform: scale(1.06);
+    }
+
+    .potion-label-math {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      color: var(--ink-strong);
+      font-size: 1.25rem;
+    }
+
+    .p-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+      font-size: 1.15rem;
+    }
+    .p-bar { width: 100%; min-width: 22px; height: 2.5px; background: var(--ink-strong); border-radius: 2px; margin: 2px 0; }
+
+    /* MECHANIC B: COMPACT 2-ROW TACTILE NUMPAD */
+    .compact-pad-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .numpad-2row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+
+    .nkey {
+      height: 48px;
+      border-radius: 13px;
+      border: 2px solid var(--border-soft);
+      background: var(--surface-soft);
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--ink-strong);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border-soft);
+      display: grid;
+      place-items: center;
+    }
+    .nkey:hover { background: var(--honey-light); }
+    .nkey:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-soft); }
+
+    .nkey.nkey-del {
+      background: var(--berry-light);
+      color: var(--berry-dark);
+      font-size: 1rem;
+    }
+    .nkey.nkey-next {
+      background: var(--sky-light);
+      color: var(--sky-dark);
+      font-size: 0.82rem;
+    }
+
+    /* HINT & FEEDBACK */
+    .hint-box {
+      width: 100%;
+      background: var(--sky-light);
+      border: 2px solid hsla(203, 85%, 53%, 0.35);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+    }
+    .hint-box.open { display: flex; }
+
+    .pies-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .feedback-strip {
+      width: 100%;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      text-align: center;
+      display: none;
+    }
+    .feedback-strip.show { display: block; animation: fadeIn 0.18s ease; }
+    .feedback-strip.ok { background: var(--mint-light); color: var(--mint-dark); border: 2px solid var(--mint); }
+    .feedback-strip.nudge { background: var(--honey-light); color: hsl(30, 88%, 31%); border: 2px solid var(--honey); }
+    .feedback-strip.err { background: var(--berry-light); color: var(--berry-dark); border: 2px solid var(--berry); }
+
+    /* Flying Magic Star Beam */
+    .magic-beam-star {
+      position: fixed;
+      font-size: 2.1rem;
+      pointer-events: none;
+      z-index: 180;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
+    }
+
+    /* ================= VIEW 3: MY PETS & DRESS-UP SHOP ================= */
+    .sanctuary-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .sanctuary-layout { grid-template-columns: 1fr; }
+    }
+
+    .sanctuary-habitat {
+      border-radius: var(--radius-lg);
+      border: 2.5px solid var(--border-soft);
+      padding: 16px;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .habitat-theme-meadow { background: linear-gradient(180deg, hsl(198, 82%, 90%) 0%, hsl(146, 54%, 88%) 62%, hsl(138, 48%, 80%) 100%); }
+    .habitat-theme-sakura { background: linear-gradient(180deg, hsl(335, 85%, 92%) 0%, hsl(24, 88%, 90%) 60%, hsl(340, 56%, 85%) 100%); }
+    .habitat-theme-starlight { background: linear-gradient(180deg, hsl(232, 48%, 24%) 0%, hsl(262, 42%, 32%) 62%, hsl(250, 36%, 26%) 100%); }
+    .habitat-theme-palace { background: linear-gradient(180deg, hsl(45, 92%, 92%) 0%, hsl(290, 55%, 92%) 60%, hsl(195, 70%, 89%) 100%); }
+
+    .theme-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .theme-chip {
+      border: 2px solid #fff;
+      background: hsla(0, 0%, 100%, 0.86);
+      color: var(--ink-strong);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .theme-chip.active { background: var(--berry); color: #fff; }
+
+    .pets-floor {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding-top: 14px;
+    }
+    @media (max-width: 500px) { .pets-floor { grid-template-columns: repeat(2, 1fr); } }
+
+    .pet-slot {
+      background: hsla(0, 0%, 100%, 0.8);
+      border: 2.5px solid #fff;
+      border-radius: 20px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .pet-slot:hover { transform: translateY(-3px); }
+    .pet-slot.selected { border-color: var(--berry); background: #fff; box-shadow: 0 0 0 3px hsla(340, 84%, 59%, 0.25); }
+    .pet-slot svg { width: 74px; height: 74px; }
+    .pet-slot.rescued svg { animation: petHop 2.2s ease-in-out infinite; }
+
+    @keyframes petHop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .pet-care-card {
+      background: var(--surface-white);
+      border: 2.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pet-spotlight {
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .pet-spotlight svg { width: 118px; height: 118px; }
+
+    .acc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .acc-btn {
+      border: 2px solid var(--border-soft);
+      background: var(--surface-soft);
+      border-radius: 13px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .acc-btn.equipped { background: var(--berry-light); border-color: var(--berry); color: var(--berry-dark); }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: hsla(234, 35%, 16%, 0.54);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 120;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+
+    .modal-card {
+      background: var(--surface-white);
+      border: 3px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 22px;
+      max-width: 470px;
+      width: 100%;
+      box-shadow: var(--shadow-float);
+      text-align: center;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-card.wide { max-width: 600px; }
+
+    .visual-3steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .vstep {
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 6px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--ink-strong);
+    }
+    .vstep div { font-size: 1.55rem; margin-bottom: 3px; }
+
+    .avatar-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .av-btn {
+      border: 2px solid var(--border-soft);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 8px;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .av-btn.selected { border-color: var(--berry); background: var(--berry-light); transform: scale(1.06); }
+
+    .name-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border-strong);
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .name-input:focus { border-color: var(--berry); }
+
+    .shake { animation: shakeHoriz 0.34s ease; }
+    @keyframes shakeHoriz {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 200; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- TOP BAR: ONLY 2 CLEAR TABS -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo">🐾</div>
+        <div class="brand-titles">
+          <h1>Magical Pet Rescue!</h1>
+          <button id="profileBtn" class="keeper-chip" type="button">
+            <span id="topAvatar">🌸</span>
+            <span id="topName">Player</span>
+            <span>✏️</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main Tabs">
+        <button id="tabPlayBtn" class="nav-btn active" type="button">🎮 Play Levels</button>
+        <button id="tabPetsBtn" class="nav-btn" type="button">🐾 My Pets &amp; Shop <span id="petCountChip">(0/6)</span></button>
+      </nav>
+
+      <div class="stats-bar">
+        <span class="stat-pill stat-stars" title="Stars">⭐ <span id="topStars">0</span>/18</span>
+        <span class="stat-pill stat-gems" title="Gems for Hats &amp; Rooms">💎 <span id="topGems">60</span></span>
+        <span class="stat-pill stat-treats" title="Treats to Feed Pets">🍓 <span id="topTreats">3</span></span>
+        <button id="muteBtn" class="icon-btn" type="button" title="Sound On/Off">🔊</button>
+        <button id="gearBtn" class="icon-btn" type="button" title="Teacher Mode &amp; Reset">⚙️</button>
+      </div>
+    </header>
+
+    <!-- ================= VIEW 1: LEVEL MAP ================= -->
+    <main id="viewMap" class="view-section active">
+      <div class="how-it-works-strip">
+        <div class="steps-pills">
+          <span class="step-chip">1️⃣ Solve Fractions</span>
+          <span>➔</span>
+          <span class="step-chip">2️⃣ Crack Mystery Eggs 🥚⚡</span>
+          <span>➔</span>
+          <span class="step-chip">3️⃣ Dress Up Pets! 👑🌸</span>
+        </div>
+        <button id="diplomaTopBtn" class="btn-3d btn-honey" type="button" style="display:none; padding:8px 14px; font-size:0.88rem;">
+          🏆 VIP Diploma
+        </button>
+      </div>
+
+      <section id="worldsGrid" class="worlds-grid"></section>
+    </main>
+
+    <!-- ================= VIEW 2: UNIFIED SINGLE-COLUMN GAMEPLAY ================= -->
+    <section id="viewGame" class="view-section">
+      <div class="game-stage-wrap">
+        <div class="stage-topbar">
+          <button id="exitLevelBtn" class="btn-3d btn-soft" type="button" style="padding:7px 14px; font-size:0.86rem;">
+            ← Levels
+          </button>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span id="streakBadge" class="stat-pill" style="background:var(--honey-light); color:var(--honey-dark);">🔥 Streak x0</span>
+            <span id="heartsBadge" class="stat-pill" style="background:var(--berry-light);">❤️❤️❤️</span>
+          </div>
+        </div>
+
+        <!-- BIG EGG CRACKING TARGET -->
+        <div class="egg-nest-card">
+          <div id="bigEggHolder" class="big-egg-holder"></div>
+          <div class="egg-status-col">
+            <div id="eggSpeechBubble" class="egg-speech">🥚 Solve to shoot a magic beam!</div>
+            <div class="crack-bar-outer">
+              <div id="crackBarFill" class="crack-bar-fill" style="width:0%;"></div>
+            </div>
+            <div class="crack-count-lbl">
+              <span id="eggLevelName">Level 1 • Mochi Bunny Egg</span>
+              <span id="crackProgressText">⚡ 0 / 6 Cracks</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- UNIFIED MATH EQUATION & INTERACTION CARD -->
+        <div id="mathArenaCard" class="math-arena-card">
+          <div class="arena-top-guide">
+            <div id="guideBanner" class="guide-banner">
+              <span class="bounce-hand">👆</span>
+              <span id="guideText">Tap the matching potion bottle!</span>
+            </div>
+            <button id="hintBtn" class="btn-3d btn-soft" type="button" style="padding:6px 12px; font-size:0.82rem;">
+              💡 Hint
+            </button>
+          </div>
+
+          <div id="wordRecipeNote" class="word-recipe-note" style="display:none;"></div>
+
+          <div id="equationBox" class="equation-box">
+            <div id="equationInline" class="equation-inline"></div>
+            <div id="magicHelpersRow" class="magic-helpers-row"></div>
+          </div>
+
+          <div id="hintBox" class="hint-box"></div>
+          <div id="feedbackStrip" class="feedback-strip"></div>
+
+          <!-- DYNAMIC INPUT AREA: EITHER 4 POTION BOTTLES OR COMPACT NUMPAD -->
+          <div id="potionsChoiceGrid" class="potions-choice-grid" style="display:none;"></div>
+
+          <div id="compactPadWrap" class="compact-pad-wrap" style="display:none;">
+            <div class="numpad-2row">
+              <button class="nkey" type="button" data-k="1">1</button>
+              <button class="nkey" type="button" data-k="2">2</button>
+              <button class="nkey" type="button" data-k="3">3</button>
+              <button class="nkey" type="button" data-k="4">4</button>
+              <button class="nkey" type="button" data-k="5">5</button>
+              <button class="nkey nkey-del" type="button" data-k="del" title="Delete">⌫</button>
+              <button class="nkey" type="button" data-k="6">6</button>
+              <button class="nkey" type="button" data-k="7">7</button>
+              <button class="nkey" type="button" data-k="8">8</button>
+              <button class="nkey" type="button" data-k="9">9</button>
+              <button class="nkey" type="button" data-k="0">0</button>
+              <button class="nkey nkey-next" type="button" data-k="next" title="Next Box">⬇ Box</button>
+            </div>
+            <button id="zapEggBtn" class="btn-3d btn-mint" type="button" style="width:100%; font-size:1.08rem; padding:13px;">
+              ⚡ ZAP EGG! (Check Answer)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: MY PETS & DRESS-UP SHOP ================= -->
+    <section id="viewPets" class="view-section">
+      <div class="sanctuary-layout">
+        <div id="sanctuaryHabitat" class="sanctuary-habitat habitat-theme-meadow">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="background:hsla(0,0%,100%,0.9); padding:5px 12px; border-radius:999px; font-weight:900; font-size:0.86rem;">
+              🏡 Tap a Rescued Pet to Dress Up!
+            </span>
+            <div id="themeChips" class="theme-chips"></div>
+          </div>
+          <div id="petsFloor" class="pets-floor"></div>
+        </div>
+
+        <div id="petCareCard" class="pet-care-card"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= MODAL 1: SUPER SIMPLE VISUAL WELCOME ================= -->
+  <div id="welcomeModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div id="welcomeHeroArt" style="width:94px; height:94px; margin:0 auto;"></div>
+      <h2 style="margin:6px 0 2px; font-size:1.45rem;">Magical Pet Rescue!</h2>
+      <p style="margin:0; color:var(--ink-body); font-weight:700; font-size:0.9rem;">
+        Crack 6 Mystery Eggs with fraction magic!
+      </p>
+
+      <div class="visual-3steps">
+        <div class="vstep"><div>🧪</div>1. Solve Fractions</div>
+        <div class="vstep"><div>🥚⚡</div>2. Crack Eggs</div>
+        <div class="vstep"><div>👑🐾</div>3. Dress Pets!</div>
+      </div>
+
+      <div id="avatarRow" class="avatar-row">
+        <button type="button" class="av-btn selected" data-av="🌸">🌸</button>
+        <button type="button" class="av-btn" data-av="🦋">🦋</button>
+        <button type="button" class="av-btn" data-av="🌙">🌙</button>
+        <button type="button" class="av-btn" data-av="⭐">⭐</button>
+      </div>
+
+      <input id="playerNameInput" class="name-input" type="text" maxlength="18" placeholder="Your Name (e.g. Sofia)" />
+
+      <button id="startPlayBtn" class="btn-3d btn-berry" type="button" style="width:100%; font-size:1.1rem;">
+        ▶ PLAY!
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: EGG HATCH CELEBRATION! ================= -->
+  <div id="hatchModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="font-size:0.8rem; font-weight:900; color:var(--berry); letter-spacing:0.06em;">🎉 EGG HATCHED!</div>
+      <h2 id="hatchTitle" style="margin:4px 0 6px; font-size:1.5rem;">You Rescued Mochi Bunny!</h2>
+      <div id="hatchStars" style="font-size:1.8rem; margin-bottom:6px;">⭐⭐⭐</div>
+      <div id="hatchArt" style="width:132px; height:132px; margin:8px auto; background:var(--surface-soft); border-radius:24px; padding:10px;"></div>
+      <p id="hatchBio" style="margin:8px 0 12px; color:var(--ink-body); font-weight:700; font-size:0.9rem;"></p>
+      <div id="hatchRewards" style="display:flex; justify-content:center; gap:8px; margin-bottom:16px;"></div>
+
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button id="goDressPetBtn" class="btn-3d btn-mint" type="button">👑 Dress Up Pet!</button>
+        <button id="goNextLevelBtn" class="btn-3d btn-berry" type="button">▶ Next Level</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: VIP MASTER DIPLOMA ================= -->
+  <div id="diplomaModal" class="modal-backdrop">
+    <div class="modal-card wide">
+      <div style="font-size:0.8rem; font-weight:900; color:var(--honey-dark); letter-spacing:0.08em;">🏆 OFFICIAL TROPHY CARD</div>
+      <h2 style="margin:4px 0 8px;">Grand Master of Fractions!</h2>
+      <div style="background:linear-gradient(180deg, hsl(44,100%,97%), hsl(340,85%,97%)); border:3px solid var(--honey); border-radius:22px; padding:18px; margin-bottom:14px;">
+        <div id="dipPlayer" style="font-size:1.6rem; font-weight:900; color:var(--berry-dark);">🌸 Sofia</div>
+        <div style="font-size:0.85rem; font-weight:800; color:var(--ink-body); margin:4px 0 10px;">
+          Rescued all 6 Magical Pets — Grades 5 &amp; 6 Fractions Champion!
+        </div>
+        <div id="dipPetsRow" style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:10px 0;"></div>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:10px;">
+          <span class="stat-pill stat-stars" id="dipStars">⭐ 18/18</span>
+          <span class="stat-pill stat-gems" id="dipSolved">🧪 0 Solved</span>
+          <span class="stat-pill stat-treats" id="dipStreak">🔥 Best Streak: 0</span>
+        </div>
+      </div>
+      <button id="closeDiplomaBtn" class="btn-3d btn-berry" type="button" style="width:100%;">✨ Awesome!</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 4: SETTINGS & TEACHER MODE ================= -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2 style="margin:0 0 10px;">⚙️ Settings</h2>
+      <div style="display:flex; flex-direction:column; gap:10px; text-align:left; margin-bottom:16px;">
+        <div style="background:var(--surface-soft); padding:12px; border-radius:16px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div style="font-weight:900; font-size:0.94rem;">👩‍🏫 Teacher Preview Mode</div>
+            <div style="font-size:0.8rem; color:var(--ink-body); font-weight:700;">Unlock all 6 levels &amp; all 6 pets right away to test any level.</div>
+          </div>
+          <button id="teacherToggleBtn" class="btn-3d btn-sky" type="button" style="padding:8px 14px; font-size:0.85rem;">Enable</button>
+        </div>
+
+        <div style="background:var(--surface-soft); padding:12px; border-radius:16px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div style="font-weight:900; font-size:0.94rem;">🔄 Reset Student Progress</div>
+            <div style="font-size:0.8rem; color:var(--ink-body); font-weight:700;">Start fresh for a new player on this tablet or computer.</div>
+          </div>
+          <button id="resetAllBtn" class="btn-3d btn-soft" type="button" style="padding:8px 14px; font-size:0.85rem; color:var(--berry-dark);">Reset</button>
+        </div>
+      </div>
+      <button id="closeSettingsBtn" class="btn-3d btn-berry" type="button" style="width:100%;">Close</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SOUND EFFECTS (Synthesized Web Audio)
+       ========================================================================= */
+    const SFX = (() => {
+      let ctx = null, muted = false;
+      function getCtx() {
+        if (muted) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+      function play(freq, dur = 0.12, type = 'triangle', delay = 0, vol = 0.14) {
+        const c = getCtx();
+        if (!c) return;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, c.currentTime + delay);
+        g.gain.setValueAtTime(0.001, c.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(vol, c.currentTime + delay + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + dur);
+        o.connect(g); g.connect(c.destination);
+        o.start(c.currentTime + delay);
+        o.stop(c.currentTime + delay + dur + 0.02);
+      }
+      return {
+        isMuted: () => muted,
+        setMuted: (v) => { muted = v; },
+        tap: () => play(560, 0.05, 'triangle', 0, 0.08),
+        flip: () => { play(520, 0.08, 'sine', 0, 0.12); play(780, 0.13, 'triangle', 0.07, 0.14); },
+        zap: (streak = 1) => {
+          const b = Math.min(streak - 1, 5) * 35;
+          play(523 + b, 0.09, 'triangle', 0, 0.15);
+          play(659 + b, 0.09, 'triangle', 0.07, 0.15);
+          play(880 + b, 0.18, 'sine', 0.14, 0.17);
+        },
+        nudge: () => { play(440, 0.1, 'sine', 0, 0.11); play(510, 0.14, 'sine', 0.09, 0.11); },
+        oops: () => { play(300, 0.14, 'triangle', 0, 0.12); play(240, 0.2, 'triangle', 0.11, 0.12); },
+        hatch: () => [523, 659, 784, 1046, 1318].forEach((f, i) => play(f, 0.2, 'triangle', i * 0.085, 0.16))
+      };
+    })();
+
+    /* =========================================================================
+       2. SVG PETS, EGGS, POTION BOTTLES & ACCESSORIES
+       ========================================================================= */
+    const ACCESSORIES = [
+      { id: 'none', name: 'None', icon: '✨', cost: 0 },
+      { id: 'flower', name: 'Flower Crown', icon: '🌸', cost: 40 },
+      { id: 'bow', name: 'Ribbon Bow', icon: '🎀', cost: 55 },
+      { id: 'shades', name: 'Star Shades', icon: '🕶️', cost: 75 },
+      { id: 'witch', name: 'Magic Hat', icon: '🎩', cost: 95 },
+      { id: 'tiara', name: 'Royal Tiara', icon: '👑', cost: 120 },
+      { id: 'halo', name: 'Rainbow Halo', icon: '🌈', cost: 150 }
+    ];
+
+    const THEMES = [
+      { id: 'meadow', name: '🌿 Meadow', cost: 0, cls: 'habitat-theme-meadow' },
+      { id: 'sakura', name: '🌸 Sakura', cost: 60, cls: 'habitat-theme-sakura' },
+      { id: 'starlight', name: '🌙 Starlight', cost: 90, cls: 'habitat-theme-starlight' },
+      { id: 'palace', name: '🏰 Crystal', cost: 130, cls: 'habitat-theme-palace' }
+    ];
+
+    const WORLDS = [
+      {
+        id: 1,
+        title: 'Easy Warm-Up',
+        opsBadge: 'Simple +  −  ×  ÷',
+        colorBg: 'hsl(340, 88%, 94%)',
+        colorText: 'hsl(340, 76%, 43%)',
+        count: 6,
+        petId: 'bunny',
+        petName: 'Mochi Bunny',
+        bio: 'Mochi Bunny hops on cotton-candy clouds and loves sweet berry fractions!'
+      },
+      {
+        id: 2,
+        title: 'Multiply & Flip!',
+        opsBadge: 'Easy × and ÷ (Keep•Change•Flip)',
+        colorBg: 'hsl(196, 88%, 92%)',
+        colorText: 'hsl(202, 78%, 36%)',
+        count: 6,
+        petId: 'axolotl',
+        petName: 'Lumi Axolotl',
+        bio: 'Lumi Axolotl sparkles underwater every time you flip a fraction to divide!'
+      },
+      {
+        id: 3,
+        title: 'Simplify Magic!',
+        opsBadge: '× and ÷ in Lowest Terms',
+        colorBg: 'hsl(28, 92%, 92%)',
+        colorText: 'hsl(24, 80%, 38%)',
+        count: 7,
+        petId: 'panda',
+        petName: 'Boba Red Panda',
+        bio: 'Boba Red Panda loves simplifying big fractions into cute mini snacks!'
+      },
+      {
+        id: 4,
+        title: 'Mixed ↔ Improper',
+        opsBadge: '1 ½  ↔  3/2  Conversions',
+        colorBg: 'hsl(266, 80%, 94%)',
+        colorText: 'hsl(266, 56%, 42%)',
+        count: 7,
+        petId: 'kitsune',
+        petName: 'Prism Kitsune',
+        bio: 'Prism Kitsune transforms mixed numbers into improper crystal fractions!'
+      },
+      {
+        id: 5,
+        title: 'Mixed Numbers!',
+        opsBadge: '+  −  ×  ÷ with Mixed Numbers',
+        colorBg: 'hsl(160, 70%, 91%)',
+        colorText: 'hsl(160, 70%, 28%)',
+        count: 7,
+        petId: 'dragon',
+        petName: 'Cloudy Dragon',
+        bio: 'Cloudy Dragon flies high in the sky solving mixed-number potions!'
+      },
+      {
+        id: 6,
+        title: '👑 FINAL CHALLENGE!',
+        opsBadge: 'All 4 Ops + Mixed + Recipes!',
+        colorBg: 'hsl(42, 96%, 90%)',
+        colorText: 'hsl(32, 88%, 34%)',
+        count: 8,
+        isFinale: true,
+        petId: 'unicorn',
+        petName: 'Celestia Unicorn',
+        bio: 'Legendary Queen of the Sanctuary! Rescued only by true Fraction Masters!'
+      }
+    ];
+
+    function accessorySVG(accId) {
+      switch (accId) {
+        case 'flower':
+          return `<g transform="translate(0,-2)">
+            <circle cx="38" cy="24" r="6" fill="#FF85A2"/><circle cx="38" cy="24" r="2.5" fill="#FFE066"/>
+            <circle cx="50" cy="21" r="7" fill="#FFB3C6"/><circle cx="50" cy="21" r="3" fill="#FFE066"/>
+            <circle cx="62" cy="24" r="6" fill="#FF85A2"/><circle cx="62" cy="24" r="2.5" fill="#FFE066"/>
+          </g>`;
+        case 'bow':
+          return `<g transform="translate(50,20)">
+            <path d="M0,0 L-13,-8 C-16,-3 -16,5 -13,8 Z" fill="#E63968"/>
+            <path d="M0,0 L13,-8 C16,-3 16,5 13,8 Z" fill="#E63968"/>
+            <circle cx="0" cy="0" r="4.5" fill="#FF85A2"/>
+          </g>`;
+        case 'shades':
+          return `<g>
+            <line x1="28" y1="49" x2="72" y2="49" stroke="#2B2D42" stroke-width="2.5"/>
+            <polygon points="37,41 40,46 46,47 41,51 43,57 37,54 31,57 33,51 28,47 34,46" fill="#FFD166" stroke="#E07A5F" stroke-width="1.5"/>
+            <polygon points="63,41 66,46 72,47 67,51 69,57 63,54 57,57 59,51 54,47 60,46" fill="#FFD166" stroke="#E07A5F" stroke-width="1.5"/>
+          </g>`;
+        case 'witch':
+          return `<g transform="translate(50,19)">
+            <ellipse cx="0" cy="4" rx="21" ry="5" fill="#5E4AE3"/>
+            <path d="M-13,3 L2,-20 L13,3 Z" fill="#5E4AE3"/>
+            <path d="M-11,1 L11,1 L12,4 L-12,4 Z" fill="#FFD166"/>
+          </g>`;
+        case 'tiara':
+          return `<g transform="translate(50,21)">
+            <path d="M-15,3 L-12,-9 L-5,-2 L0,-14 L5,-2 L12,-9 L15,3 Z" fill="#FFD166" stroke="#E09F3E" stroke-width="1.5"/>
+            <circle cx="0" cy="-6" r="2.6" fill="#FF5D8F"/>
+          </g>`;
+        case 'halo':
+          return `<g>
+            <ellipse cx="50" cy="13" rx="19" ry="5.5" fill="none" stroke="#FF85A2" stroke-width="3"/>
+            <ellipse cx="50" cy="13" rx="16" ry="4" fill="none" stroke="#FFD166" stroke-width="2"/>
+            <ellipse cx="50" cy="13" rx="13" ry="2.5" fill="none" stroke="#4ECDC4" stroke-width="1.6"/>
+          </g>`;
+        default: return '';
+      }
+    }
+
+    function eggSVG(worldId, crackRatio = 0) {
+      const pal = {
+        1: { b: '#FFD6E0', s: '#FF85A2', k: '#D83B6C' },
+        2: { b: '#CAF0F8', s: '#48CAE4', k: '#0077B6' },
+        3: { b: '#FFE5D0', s: '#F4A261', k: '#D65A31' },
+        4: { b: '#E9D8FD', s: '#9F7AEA', k: '#5B21B6' },
+        5: { b: '#C6F6D5', s: '#48BB78', k: '#276749' },
+        6: { b: '#FFF3BF', s: '#FCC419', k: '#D97706' }
+      }[worldId] || { b: '#FFD6E0', s: '#FF85A2', k: '#D83B6C' };
+
+      let cracks = '';
+      if (crackRatio >= 0.16) {
+        cracks += `<path d="M35,43 L44,50 L39,58" fill="none" stroke="${pal.k}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+      if (crackRatio >= 0.45) {
+        cracks += `<path d="M66,46 L55,53 L61,62 L50,68" fill="none" stroke="${pal.k}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+      if (crackRatio >= 0.72) {
+        cracks += `<path d="M47,26 L52,36 L44,44 L53,53" fill="none" stroke="#FFF" stroke-width="4.5" stroke-linecap="round"/>
+                   <path d="M47,26 L52,36 L44,44 L53,53" fill="none" stroke="${pal.k}" stroke-width="2.6" stroke-linecap="round"/>`;
+      }
+      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="88" rx="25" ry="5.5" fill="rgba(0,0,0,0.1)"/>
+        <path d="M50,12 C29,12 21,45 21,63 C21,81 33,89 50,89 C67,89 79,81 79,63 C79,45 71,12 50,12 Z"
+              fill="${pal.b}" stroke="${pal.k}" stroke-width="3"/>
+        <circle cx="37" cy="40" r="6" fill="${pal.s}" opacity="0.82"/>
+        <circle cx="61" cy="34" r="4.8" fill="${pal.s}" opacity="0.82"/>
+        <circle cx="59" cy="64" r="7" fill="${pal.s}" opacity="0.78"/>
+        <circle cx="36" cy="68" r="5.2" fill="${pal.s}" opacity="0.78"/>
+        <ellipse cx="39" cy="26" rx="5" ry="9" transform="rotate(-22 39 26)" fill="#FFF" opacity="0.6"/>
+        ${cracks}
+      </svg>`;
+    }
+
+    function petSVG(petId, accId = 'none') {
+      let b = '';
+      switch (petId) {
+        case 'bunny':
+          b = `<ellipse cx="37" cy="22" rx="7.5" ry="17" transform="rotate(-10 37 22)" fill="#FFC8DD" stroke="#E06D94" stroke-width="2.5"/>
+               <ellipse cx="37" cy="23" rx="4" ry="11" transform="rotate(-10 37 23)" fill="#FF85A2"/>
+               <ellipse cx="63" cy="22" rx="7.5" ry="17" transform="rotate(10 63 22)" fill="#FFC8DD" stroke="#E06D94" stroke-width="2.5"/>
+               <ellipse cx="63" cy="23" rx="4" ry="11" transform="rotate(10 63 23)" fill="#FF85A2"/>
+               <rect x="23" y="30" width="54" height="52" rx="26" fill="#FFE5EC" stroke="#E06D94" stroke-width="2.5"/>
+               <ellipse cx="50" cy="66" rx="15" ry="11" fill="#FFF"/>
+               <circle cx="38" cy="50" r="4.2" fill="#2B2D42"/><circle cx="36.6" cy="48.6" r="1.5" fill="#FFF"/>
+               <circle cx="62" cy="50" r="4.2" fill="#2B2D42"/><circle cx="60.6" cy="48.6" r="1.5" fill="#FFF"/>
+               <ellipse cx="31" cy="56" rx="4.5" ry="2.6" fill="#FF85A2" opacity="0.65"/>
+               <ellipse cx="69" cy="56" rx="4.5" ry="2.6" fill="#FF85A2" opacity="0.65"/>
+               <path d="M46,55 Q50,59 54,55" fill="none" stroke="#E06D94" stroke-width="2.4" stroke-linecap="round"/>`;
+          break;
+        case 'axolotl':
+          b = `<path d="M24,42 L12,34 M23,50 L10,50 M24,58 L13,65" stroke="#FF758F" stroke-width="5" stroke-linecap="round"/>
+               <path d="M76,42 L88,34 M77,50 L90,50 M76,58 L87,65" stroke="#FF758F" stroke-width="5" stroke-linecap="round"/>
+               <rect x="22" y="28" width="56" height="52" rx="26" fill="#A8E6CF" stroke="#2EC4B6" stroke-width="2.5"/>
+               <ellipse cx="50" cy="67" rx="17" ry="10" fill="#E8FBF5"/>
+               <circle cx="37" cy="49" r="4.3" fill="#2B2D42"/><circle cx="35.6" cy="47.5" r="1.5" fill="#FFF"/>
+               <circle cx="63" cy="49" r="4.3" fill="#2B2D42"/><circle cx="61.6" cy="47.5" r="1.5" fill="#FFF"/>
+               <ellipse cx="30" cy="55" rx="4.5" ry="2.5" fill="#FF85A2" opacity="0.65"/>
+               <ellipse cx="70" cy="55" rx="4.5" ry="2.5" fill="#FF85A2" opacity="0.65"/>
+               <path d="M44,56 Q50,62 56,56" fill="none" stroke="#1B998B" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+        case 'panda':
+          b = `<circle cx="28" cy="29" r="10" fill="#E76F51" stroke="#B5482E" stroke-width="2.5"/><circle cx="28" cy="29" r="5.5" fill="#FFF1E6"/>
+               <circle cx="72" cy="29" r="10" fill="#E76F51" stroke="#B5482E" stroke-width="2.5"/><circle cx="72" cy="29" r="5.5" fill="#FFF1E6"/>
+               <rect x="21" y="28" width="58" height="54" rx="27" fill="#F4A261" stroke="#B5482E" stroke-width="2.5"/>
+               <ellipse cx="36" cy="52" rx="9" ry="7.5" fill="#FFF1E6"/><ellipse cx="64" cy="52" rx="9" ry="7.5" fill="#FFF1E6"/>
+               <ellipse cx="50" cy="62" rx="14" ry="11" fill="#FFF1E6"/>
+               <circle cx="37" cy="50" r="4" fill="#2B2D42"/><circle cx="35.7" cy="48.7" r="1.4" fill="#FFF"/>
+               <circle cx="63" cy="50" r="4" fill="#2B2D42"/><circle cx="61.7" cy="48.7" r="1.4" fill="#FFF"/>
+               <ellipse cx="50" cy="56" rx="4" ry="3" fill="#2B2D42"/>
+               <path d="M46,61 Q50,65 54,61" fill="none" stroke="#B5482E" stroke-width="2.3" stroke-linecap="round"/>`;
+          break;
+        case 'kitsune':
+          b = `<ellipse cx="78" cy="68" rx="14" ry="8" transform="rotate(-28 78 68)" fill="#D8B4FE" stroke="#7E22CE" stroke-width="2.2"/>
+               <polygon points="24,38 19,16 40,29" fill="#E9D5FF" stroke="#7E22CE" stroke-width="2.5" stroke-linejoin="round"/>
+               <polygon points="76,38 81,16 60,29" fill="#E9D5FF" stroke="#7E22CE" stroke-width="2.5" stroke-linejoin="round"/>
+               <rect x="23" y="28" width="54" height="53" rx="25" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2.5"/>
+               <polygon points="50,35 53,41 50,45 47,41" fill="#F59E0B"/>
+               <circle cx="37" cy="51" r="4.2" fill="#2B2D42"/><circle cx="35.8" cy="49.5" r="1.5" fill="#FFF"/>
+               <circle cx="63" cy="51" r="4.2" fill="#2B2D42"/><circle cx="61.8" cy="49.5" r="1.5" fill="#FFF"/>
+               <ellipse cx="30" cy="57" rx="4.5" ry="2.4" fill="#F472B6" opacity="0.6"/>
+               <ellipse cx="70" cy="57" rx="4.5" ry="2.4" fill="#F472B6" opacity="0.6"/>
+               <path d="M45,58 Q50,62 55,58" fill="none" stroke="#7E22CE" stroke-width="2.3" stroke-linecap="round"/>`;
+          break;
+        case 'dragon':
+          b = `<path d="M23,48 C9,38 9,58 23,62 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="2.2"/>
+               <path d="M77,48 C91,38 91,58 77,62 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="2.2"/>
+               <polygon points="35,30 31,18 41,27" fill="#FCD34D" stroke="#D97706" stroke-width="2"/>
+               <polygon points="65,30 69,18 59,27" fill="#FCD34D" stroke="#D97706" stroke-width="2"/>
+               <rect x="23" y="28" width="54" height="54" rx="26" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+               <ellipse cx="50" cy="67" rx="15" ry="10" fill="#E0F2FE"/>
+               <circle cx="38" cy="49" r="4.2" fill="#1E293B"/><circle cx="36.6" cy="47.6" r="1.5" fill="#FFF"/>
+               <circle cx="62" cy="49" r="4.2" fill="#1E293B"/><circle cx="60.6" cy="47.6" r="1.5" fill="#FFF"/>
+               <ellipse cx="31" cy="55" rx="4.2" ry="2.5" fill="#FB7185" opacity="0.55"/>
+               <ellipse cx="69" cy="55" rx="4.2" ry="2.5" fill="#FB7185" opacity="0.55"/>
+               <path d="M44,56 Q50,61 56,56" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round"/>`;
+          break;
+        case 'unicorn':
+          b = `<path d="M22,50 C7,37 8,63 23,65 Z" fill="#FDE68A" stroke="#D97706" stroke-width="2.2"/>
+               <path d="M78,50 C93,37 92,63 77,65 Z" fill="#FDE68A" stroke="#D97706" stroke-width="2.2"/>
+               <polygon points="29,34 23,20 37,28" fill="#FCE7F3" stroke="#DB2777" stroke-width="2.2"/>
+               <polygon points="71,34 77,20 63,28" fill="#FCE7F3" stroke="#DB2777" stroke-width="2.2"/>
+               <rect x="23" y="29" width="54" height="53" rx="26" fill="#FFFDF7" stroke="#DB2777" stroke-width="2.5"/>
+               <path d="M36,30 Q50,24 64,30" fill="none" stroke="#F472B6" stroke-width="5" stroke-linecap="round"/>
+               <polygon points="45,28 50,8 55,28" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+               <circle cx="38" cy="50" r="4.3" fill="#2B2D42"/><circle cx="36.6" cy="48.5" r="1.5" fill="#FFF"/>
+               <circle cx="62" cy="50" r="4.3" fill="#2B2D42"/><circle cx="60.6" cy="48.5" r="1.5" fill="#FFF"/>
+               <ellipse cx="30" cy="56" rx="4.5" ry="2.5" fill="#F472B6" opacity="0.65"/>
+               <ellipse cx="70" cy="56" rx="4.5" ry="2.5" fill="#F472B6" opacity="0.65"/>
+               <path d="M45,57 Q50,62 55,57" fill="none" stroke="#DB2777" stroke-width="2.4" stroke-linecap="round"/>`;
+          break;
+      }
+      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="88" rx="24" ry="4.5" fill="rgba(0,0,0,0.08)"/>
+        ${b}
+        ${accessorySVG(accId)}
+      </svg>`;
+    }
+
+    function potionBottleMiniSVG(idx) {
+      const fills = ['#FF85A2', '#4ECDC4', '#FBBF24', '#A78BFA'];
+      const strokes = ['#D83B6C', '#1B998B', '#D97706', '#6D28D9'];
+      const f = fills[idx % 4], s = strokes[idx % 4];
+      return `<svg width="42" height="42" viewBox="0 0 50 50" aria-hidden="true">
+        <rect x="20" y="5" width="10" height="5" rx="2" fill="#D97706"/>
+        <path d="M19,10 L31,10 L31,16 L41,32 C43,37 40,44 34,44 L16,44 C10,44 7,37 9,32 L19,16 Z"
+              fill="#FFF" stroke="${s}" stroke-width="2.5"/>
+        <path d="M13,30 L37,30 L39,34 C40,38 38,42 33,42 L17,42 C12,42 10,38 11,34 Z" fill="${f}"/>
+        <circle cx="21" cy="36" r="2" fill="#FFF" opacity="0.75"/>
+        <circle cx="29" cy="34" r="1.5" fill="#FFF" opacity="0.75"/>
+      </svg>`;
+    }
+
+    /* =========================================================================
+       3. FRACTION MATH ENGINE, SMART MOLD SELECTOR & POTION DISTRACTORS
+       ========================================================================= */
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b !== 0) { const t = b; b = a % b; a = t; }
+      return a || 1;
+    }
+
+    function simplify(n, d) {
+      const g = gcd(n, d);
+      return { n: n / g, d: d / g };
+    }
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function toImp(term) {
+      if (!term.n) return { n: term.w, d: 1 };
+      return { n: term.w * term.d + term.n, d: term.d };
+    }
+
+    function calcOp(a, op, b) {
+      const A = toImp(a), B = toImp(b);
+      if (op === '+') return simplify(A.n * B.d + B.n * A.d, A.d * B.d);
+      if (op === '−') return simplify(A.n * B.d - B.n * A.d, A.d * B.d);
+      if (op === '×') return simplify(A.n * B.n, A.d * B.d);
+      return simplify(A.n * B.d, A.d * B.n);
+    }
+
+    // Generate 4 realistic, distinct options for Potion-Tap rounds!
+    function buildChoices(q) {
+      const target = q.ans; // { n, d }
+      const seen = new Set([`${target.n}/${target.d}`]);
+      const list = [{ n: target.n, d: target.d, correct: true }];
+
+      function tryAdd(n, d) {
+        if (n <= 0 || d <= 0 || !Number.isFinite(n) || !Number.isFinite(d)) return;
+        const s = simplify(n, d);
+        const key = `${s.n}/${s.d}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          list.push({ n: s.n, d: s.d, correct: false });
+        }
+      }
+
+      if (q.kind === 'operation') {
+        const A = toImp(q.a), B = toImp(q.b);
+        if (q.op === '+') tryAdd(A.n + B.n, A.d + B.d);
+        if (q.op === '÷') tryAdd(A.n * B.n, A.d * B.d); // common mistake: forgot to flip!
+      }
+      tryAdd(target.n + 1, target.d);
+      if (target.n > 1) tryAdd(target.n - 1, target.d);
+      tryAdd(target.n, target.d + 1);
+      tryAdd(target.d, target.n);
+      tryAdd(target.n + 2, target.d + 1);
+      tryAdd(target.n + 1, target.d + 2);
+
+      const four = list.slice(0, 4);
+      // Shuffle
+      for (let i = four.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [four[i], four[j]] = [four[j], four[i]];
+      }
+      return four;
+    }
+
+    function makeOpQ(a, op, b, opts = {}) {
+      const ans = calcOp(a, op, b);
+      // Automatic answer mold: NO confusing tabs!
+      let mold = opts.mold;
+      if (!mold) {
+        if (ans.d === 1) mold = 'whole';
+        else if (ans.n > ans.d && opts.preferMixed) mold = 'mixed';
+        else mold = 'fraction';
+      }
+      const q = {
+        kind: 'operation',
+        mechanic: opts.mechanic || 'pad', // 'potions' | 'pad'
+        mold, // 'fraction' | 'mixed' | 'whole'
+        a, op, b, ans,
+        dishDisplayMixed: Boolean(opts.dishDisplayMixed || opts.preferMixed),
+        requireSimplified: opts.requireSimplified !== false,
+        recipeNote: opts.recipeNote || ''
+      };
+      if (q.mechanic === 'potions') q.choices = buildChoices(q);
+      return q;
+    }
+
+    function generateLevelQuestions(levelId) {
+      const qs = [];
+
+      if (levelId === 1) {
+        // LEVEL 1 (6 Qs): Super intuitive Warm-Up (+, -, simple × and ÷)
+        // Q1: Potion Tap! Instant aha moment!
+        const s1 = pick([{ d: 5, a: 1, b: 2 }, { d: 5, a: 2, b: 2 }, { d: 7, a: 2, b: 3 }]);
+        qs.push(makeOpQ({ w: 0, n: s1.a, d: s1.d }, '+', { w: 0, n: s1.b, d: s1.d }, { mechanic: 'potions', requireSimplified: false }));
+
+        // Q2: Fill-the-Boxes inside equation!
+        const s2 = pick([{ d: 7, a: 5, b: 2 }, { d: 9, a: 7, b: 4 }, { d: 5, a: 4, b: 1 }]);
+        qs.push(makeOpQ({ w: 0, n: s2.a, d: s2.d }, '−', { w: 0, n: s2.b, d: s2.d }, { mechanic: 'pad', requireSimplified: false }));
+
+        // Q3: Friendly Addition (Potion Tap)
+        const s3 = pick([
+          [{ w: 0, n: 1, d: 2 }, { w: 0, n: 1, d: 4 }],
+          [{ w: 0, n: 1, d: 3 }, { w: 0, n: 1, d: 6 }]
+        ]);
+        qs.push(makeOpQ(s3[0], '+', s3[1], { mechanic: 'potions', requireSimplified: false }));
+
+        // Q4: Friendly Subtraction (Pad)
+        qs.push(makeOpQ({ w: 0, n: 3, d: 4 }, '−', { w: 0, n: 1, d: 4 }, { mechanic: 'pad', requireSimplified: false }));
+
+        // Q5: Super Simple Multiply (Pad)
+        const s5 = pick([
+          [{ w: 0, n: 1, d: 2 }, { w: 0, n: 1, d: 3 }],
+          [{ w: 0, n: 1, d: 2 }, { w: 0, n: 3, d: 5 }]
+        ]);
+        qs.push(makeOpQ(s5[0], '×', s5[1], { mechanic: 'pad', requireSimplified: false }));
+
+        // Q6: First Division with guided FLIP button! (Potion Tap)
+        qs.push(makeOpQ({ w: 0, n: 1, d: 3 }, '÷', { w: 0, n: 1, d: 2 }, { mechanic: 'potions', requireSimplified: false }));
+      }
+
+      else if (levelId === 2) {
+        // LEVEL 2 (6 Qs): Simple Multiply & Divide (Keep • Change • Flip)
+        qs.push(makeOpQ({ w: 0, n: 1, d: 2 }, '×', pick([{ w: 0, n: 3, d: 4 }, { w: 0, n: 3, d: 7 }]), { mechanic: 'potions', requireSimplified: false }));
+        qs.push(makeOpQ(pick([{ w: 2, n: 0, d: 1 }, { w: 3, n: 0, d: 1 }]), '×', { w: 0, n: 1, d: 5 }, { mechanic: 'pad', requireSimplified: false }));
+        qs.push(makeOpQ({ w: 0, n: 1, d: 2 }, '÷', { w: 0, n: 1, d: 3 }, { mechanic: 'pad', requireSimplified: false }));
+        qs.push(makeOpQ(pick([{ w: 2, n: 0, d: 1 }, { w: 3, n: 0, d: 1 }]), '÷', { w: 0, n: 1, d: 4 }, { mechanic: 'potions', requireSimplified: false }));
+        qs.push(makeOpQ({ w: 0, n: 3, d: 4 }, '÷', { w: 2, n: 0, d: 1 }, { mechanic: 'pad', requireSimplified: false }));
+        qs.push(makeOpQ({ w: 0, n: 2, d: 5 }, '÷', { w: 0, n: 3, d: 4 }, { mechanic: 'pad', requireSimplified: false }));
+      }
+
+      else if (levelId === 3) {
+        // LEVEL 3 (7 Qs): Multiply, Divide & Simplify!
+        qs.push(makeOpQ({ w: 0, n: 2, d: 3 }, '×', { w: 0, n: 3, d: 5 }, { mechanic: 'potions' }));
+        qs.push(makeOpQ({ w: 0, n: 2, d: 3 }, '×', { w: 0, n: 3, d: 4 }, { mechanic: 'pad' }));
+        qs.push(makeOpQ({ w: 0, n: 3, d: 4 }, '÷', { w: 0, n: 3, d: 8 }, { mechanic: 'pad' })); // whole 2!
+        qs.push(makeOpQ({ w: 4, n: 0, d: 1 }, '×', { w: 0, n: 3, d: 8 }, { mechanic: 'potions' }));
+        qs.push(makeOpQ({ w: 0, n: 5, d: 6 }, '÷', { w: 0, n: 5, d: 3 }, { mechanic: 'pad' }));
+        qs.push(makeOpQ({ w: 0, n: 3, d: 4 }, '×', { w: 0, n: 2, d: 9 }, { mechanic: 'pad' }));
+        qs.push(makeOpQ({ w: 0, n: 2, d: 5 }, '÷', { w: 0, n: 4, d: 15 }, { mechanic: 'pad' }));
+      }
+
+      else if (levelId === 4) {
+        // LEVEL 4 (7 Qs): Improper Fractions <-> Mixed Numbers
+        const impPool = [
+          { w: 1, n: 1, d: 2 }, { w: 1, n: 3, d: 4 }, { w: 2, n: 1, d: 3 },
+          { w: 2, n: 2, d: 5 }, { w: 3, n: 1, d: 4 }
+        ].sort(() => Math.random() - 0.5);
+
+        const mixPool = [
+          { n: 5, d: 2 }, { n: 7, d: 4 }, { n: 8, d: 3 },
+          { n: 11, d: 4 }, { n: 10, d: 3 }
+        ].sort(() => Math.random() - 0.5);
+
+        for (let i = 0; i < 4; i++) {
+          const m = impPool[i];
+          const ansImp = simplify(m.w * m.d + m.n, m.d);
+          const q1 = {
+            kind: 'toImproper',
+            mechanic: i === 0 ? 'potions' : 'pad',
+            mold: 'fraction',
+            a: m,
+            ans: ansImp,
+            requireSimplified: true,
+            recipeNote: ''
+          };
+          if (q1.mechanic === 'potions') q1.choices = buildChoices(q1);
+          qs.push(q1);
+
+          if (i < 3) {
+            const im = mixPool[i];
+            const ansMix = simplify(im.n, im.d);
+            const q2 = {
+              kind: 'toMixed',
+              mechanic: i === 0 ? 'potions' : 'pad',
+              mold: 'mixed',
+              a: { w: 0, n: im.n, d: im.d },
+              ans: ansMix,
+              requireSimplified: true,
+              dishDisplayMixed: true,
+              recipeNote: ''
+            };
+            if (q2.mechanic === 'potions') q2.choices = buildChoices(q2);
+            qs.push(q2);
+          }
+        }
+      }
+
+      else if (levelId === 5) {
+        // LEVEL 5 (7 Qs): Mixed Numbers & Improper Fractions in Action
+        qs.push(makeOpQ({ w: 1, n: 1, d: 4 }, '+', { w: 2, n: 1, d: 4 }, { mechanic: 'potions', preferMixed: true, dishDisplayMixed: true }));
+        qs.push(makeOpQ({ w: 3, n: 3, d: 5 }, '−', { w: 1, n: 1, d: 5 }, { mechanic: 'pad', preferMixed: true }));
+        qs.push(makeOpQ({ w: 1, n: 1, d: 2 }, '×', { w: 0, n: 2, d: 3 }, { mechanic: 'pad' })); // = 1 (whole!)
+        qs.push(makeOpQ({ w: 0, n: 5, d: 3 }, '×', { w: 1, n: 1, d: 5 }, { mechanic: 'potions' })); // = 2
+        qs.push(makeOpQ({ w: 1, n: 1, d: 2 }, '÷', { w: 0, n: 3, d: 4 }, { mechanic: 'pad' })); // = 2
+        qs.push(makeOpQ({ w: 1, n: 1, d: 3 }, '×', { w: 0, n: 3, d: 5 }, { mechanic: 'pad' })); // = 4/5
+        qs.push(makeOpQ({ w: 2, n: 2, d: 3 }, '÷', { w: 1, n: 1, d: 3 }, { mechanic: 'pad' })); // = 2
+      }
+
+      else if (levelId === 6) {
+        // LEVEL 6 (8 Qs): THE GRAND FINALE CHALLENGE!
+        qs.push(makeOpQ({ w: 0, n: 2, d: 3 }, '+', { w: 0, n: 3, d: 4 }, {
+          mechanic: 'pad', preferMixed: true,
+          recipeNote: '🧪 Mix 2/3 cup Star Dew + 3/4 cup Sun Honey!'
+        }));
+        qs.push(makeOpQ({ w: 3, n: 1, d: 4 }, '−', { w: 1, n: 3, d: 4 }, {
+          mechanic: 'pad', preferMixed: true,
+          recipeNote: '🧪 Tank has 3 ¼ L. Pour out 1 ¾ L. How much left?'
+        }));
+        qs.push(makeOpQ({ w: 0, n: 8, d: 9 }, '×', { w: 0, n: 15, d: 16 }, {
+          mechanic: 'potions',
+          recipeNote: '⚡ Simplify cross-factors to brew fast!'
+        }));
+        qs.push(makeOpQ({ w: 0, n: 9, d: 4 }, '÷', { w: 0, n: 3, d: 8 }, {
+          mechanic: 'pad',
+          recipeNote: '🪄 Flip the second fraction & simplify!'
+        }));
+        qs.push(makeOpQ({ w: 1, n: 1, d: 2 }, '×', { w: 1, n: 1, d: 3 }, {
+          mechanic: 'pad',
+          recipeNote: '🪶 1 ½ grams × 1 ⅓ feathers = ? grams'
+        }));
+        qs.push(makeOpQ({ w: 3, n: 3, d: 4 }, '÷', { w: 0, n: 5, d: 8 }, {
+          mechanic: 'potions',
+          recipeNote: '🍾 Pour 3 ¾ L into ⅝ L bottles. How many bottles?'
+        }));
+        qs.push(makeOpQ({ w: 2, n: 1, d: 4 }, '÷', { w: 1, n: 1, d: 2 }, {
+          mechanic: 'pad', preferMixed: true
+        }));
+        qs.push(makeOpQ({ w: 3, n: 1, d: 3 }, '÷', { w: 1, n: 2, d: 3 }, {
+          mechanic: 'pad',
+          recipeNote: '👑 FINAL BOSS SPELL! Hatch Celestia Unicorn!'
+        }));
+      }
+
+      return qs;
+    }
+
+    /* =========================================================================
+       4. PERSISTENT STATE
+       ========================================================================= */
+    const SAVE_KEY = 'magical_pet_rescue_v2';
+
+    function defaultState() {
+      return {
+        name: '',
+        avatar: '🌸',
+        gems: 60,
+        treats: 3,
+        solved: 0,
+        bestStreak: 0,
+        unlocked: 1,
+        stars: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+        pets: {}, // petId -> { name, lv, acc }
+        ownedAcc: ['none'],
+        ownedThemes: ['meadow'],
+        theme: 'meadow',
+        selectedPet: 'bunny',
+        newPetAlert: false,
+        teacherMode: false
+      };
+    }
+
+    let state = defaultState();
+
+    function loadState() {
+      try {
+        const s = localStorage.getItem(SAVE_KEY);
+        if (s) {
+          const p = JSON.parse(s);
+          state = { ...defaultState(), ...p, stars: { ...defaultState().stars, ...(p.stars || {}) } };
+        }
+      } catch (e) { state = defaultState(); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    /* =========================================================================
+       5. GAMEPLAY SESSION
+       ========================================================================= */
+    let game = {
+      active: false,
+      worldId: 1,
+      questions: [],
+      idx: 0,
+      hearts: 3,
+      mistakes: 0,
+      streak: 0,
+      flipped: false,
+      converted: false,
+      focusSlot: 'num', // 'whole' | 'num' | 'den'
+      slots: { whole: '', num: '', den: '' },
+      replaceOnNextDigit: false,
+      busy: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function totalStars() {
+      return Object.values(state.stars).reduce((a, b) => a + (b || 0), 0);
+    }
+
+    function isUnlocked(wId) {
+      return state.teacherMode || wId <= state.unlocked;
+    }
+
+    function hasPet(petId) {
+      return Boolean(state.pets[petId]) || state.teacherMode;
+    }
+
+    function getPet(world) {
+      return state.pets[world.petId] || { name: world.petName, lv: 1, acc: 'none' };
+    }
+
+    function refreshTopBar() {
+      $('topAvatar').textContent = state.avatar || '🌸';
+      $('topName').textContent = state.name || 'Player';
+      $('topStars').textContent = totalStars();
+      $('topGems').textContent = state.gems;
+      $('topTreats').textContent = state.treats;
+      const cnt = state.teacherMode ? 6 : Object.keys(state.pets).length;
+      $('petCountChip').textContent = `(${cnt}/6)`;
+      $('tabPetsBtn').classList.toggle('pulse-alert', Boolean(state.newPetAlert));
+      $('diplomaTopBtn').style.display = (state.stars[6] > 0 || state.teacherMode) ? 'inline-flex' : 'none';
+    }
+
+    function showView(viewId) {
+      ['viewMap', 'viewGame', 'viewPets'].forEach(v => $(v).classList.toggle('active', v === viewId));
+      $('tabPlayBtn').classList.toggle('active', viewId === 'viewMap' || viewId === 'viewGame');
+      $('tabPetsBtn').classList.toggle('active', viewId === 'viewPets');
+      if (viewId === 'viewPets') {
+        state.newPetAlert = false;
+        saveState();
+        renderSanctuary();
+      }
+      if (viewId === 'viewMap') renderMap();
+      refreshTopBar();
+    }
+
+    /* ================= LEVEL MAP ================= */
+    function renderMap() {
+      const grid = $('worldsGrid');
+      grid.innerHTML = WORLDS.map(w => {
+        const unlocked = isUnlocked(w.id);
+        const rescued = hasPet(w.petId);
+        const isCurrent = unlocked && !rescued && w.id === state.unlocked;
+        const st = state.stars[w.id] || 0;
+        const starsTxt = [1, 2, 3].map(i => (i <= st ? '⭐' : '☆')).join('');
+        const pet = getPet(w);
+        const art = rescued ? petSVG(w.petId, pet.acc) : eggSVG(w.id, st ? 0.45 : 0);
+
+        return `
+          <article class="world-card ${!unlocked ? 'locked' : ''} ${isCurrent ? 'current-next' : ''} ${w.isFinale ? 'finale' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="world-level-lbl" style="color:${w.colorText};">Level ${w.id}</span>
+              <span style="letter-spacing:2px;">${starsTxt}</span>
+            </div>
+
+            <div class="world-card-row">
+              <div class="world-art" style="background:${w.colorBg};">${art}</div>
+              <div>
+                <h3 class="world-title">${w.title}</h3>
+                <span class="world-ops-pill">${w.opsBadge}</span>
+                <div style="font-size:0.8rem; font-weight:800; color:${rescued ? 'var(--mint-dark)' : 'var(--ink-muted)'}; margin-top:6px;">
+                  ${rescued ? `🐾 ${pet.name} Hatched!` : `🥚 ${w.count} Hits to Hatch`}
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-3d ${w.isFinale ? 'btn-honey' : (rescued ? 'btn-mint' : 'btn-berry')} play-lvl-btn"
+                    type="button" data-id="${w.id}" ${!unlocked ? 'disabled' : ''} style="width:100%; padding:10px;">
+              ${!unlocked ? '🔒 Locked' : (rescued ? '▶ Play Again' : '▶ PLAY')}
+            </button>
+          </article>`;
+      }).join('');
+
+      grid.querySelectorAll('.play-lvl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SFX.tap();
+          startLevel(parseInt(btn.dataset.id, 10));
+        });
+      });
+    }
+
+    /* ================= ACTIVE LEVEL GAMEPLAY ================= */
+    function startLevel(worldId) {
+      game = {
+        active: true,
+        worldId,
+        questions: generateLevelQuestions(worldId),
+        idx: 0,
+        hearts: 3,
+        mistakes: 0,
+        streak: 0,
+        flipped: false,
+        converted: false,
+        focusSlot: 'num',
+        slots: { whole: '', num: '', den: '' },
+        replaceOnNextDigit: false,
+        busy: false
+      };
+      showView('viewGame');
+      renderQuestion();
+    }
+
+    function termHTML(t, asImproper = false, morphed = false) {
+      let cur = t;
+      if (asImproper && t.w > 0 && t.n > 0) {
+        const imp = toImp(t);
+        cur = { w: 0, n: imp.n, d: imp.d };
+      }
+      const cls = morphed ? 'morphed' : '';
+      if (cur.w > 0 && cur.n > 0) {
+        return `<span class="math-term ${cls}">
+          <span class="m-whole">${cur.w}</span>
+          <span class="m-frac"><span class="m-num">${cur.n}</span><span class="m-bar"></span><span class="m-den">${cur.d}</span></span>
+        </span>`;
+      }
+      if (cur.w > 0 && !cur.n) {
+        return `<span class="math-term ${cls}"><span class="m-whole">${cur.w}</span></span>`;
+      }
+      return `<span class="math-term ${cls}">
+        <span class="m-frac"><span class="m-num">${cur.n}</span><span class="m-bar"></span><span class="m-den">${cur.d}</span></span>
+      </span>`;
+    }
+
+    function potionLabelHTML(choice, preferMixed) {
+      if (choice.d === 1) return `<span>${choice.n}</span>`;
+      if (preferMixed && choice.n > choice.d) {
+        const w = Math.floor(choice.n / choice.d);
+        const r = choice.n % choice.d;
+        return `<span>${w}</span><span class="p-frac"><span>${r}</span><span class="p-bar"></span><span>${choice.d}</span></span>`;
+      }
+      return `<span class="p-frac"><span>${choice.n}</span><span class="p-bar"></span><span>${choice.d}</span></span>`;
+    }
+
+    function renderQuestion() {
+      const w = WORLDS.find(x => x.id === game.worldId);
+      const q = game.questions[game.idx];
+      const total = game.questions.length;
+
+      game.flipped = false;
+      game.converted = false;
+      game.busy = false;
+      game.replaceOnNextDigit = false;
+      game.slots = { whole: '', num: '', den: '' };
+      game.focusSlot = (q.mold === 'whole' || q.mold === 'mixed') ? 'whole' : 'num';
+
+      // Egg & Crack Meter
+      const ratio = game.idx / total;
+      $('bigEggHolder').innerHTML = eggSVG(w.id, ratio);
+      $('eggLevelName').textContent = `Level ${w.id} • ${w.petName} Egg`;
+      $('crackProgressText').textContent = `⚡ ${game.idx} / ${total} Cracks`;
+      $('crackBarFill').style.width = `${Math.round(ratio * 100)}%`;
+      $('eggSpeechBubble').textContent = game.idx === 0
+        ? '🥚 Solve to shoot a magic beam!'
+        : (game.idx === total - 1 ? '🔥 1 last hit to HATCH!' : '⚡ Crack! Keep going!');
+
+      renderStatusPills();
+
+      // Recipe note (if any)
+      const noteEl = $('wordRecipeNote');
+      if (q.recipeNote) {
+        noteEl.textContent = q.recipeNote;
+        noteEl.style.display = 'block';
+      } else {
+        noteEl.style.display = 'none';
+      }
+
+      // Clear hint & feedback
+      $('hintBox').classList.remove('open');
+      $('feedbackStrip').className = 'feedback-strip';
+
+      renderEquationArea();
+      renderInteractionArea();
+    }
+
+    function renderStatusPills() {
+      $('heartsBadge').textContent = [1, 2, 3].map(i => (i <= game.hearts ? '❤️' : '🤍')).join('');
+      $('streakBadge').textContent = `🔥 Streak x${game.streak}`;
+    }
+
+    function renderAnswerMoldHTML(q) {
+      if (q.mechanic === 'potions') {
+        return `<span class="qmark-badge">?</span>`;
+      }
+      if (q.mold === 'whole') {
+        const v = game.slots.whole;
+        return `
+          <div class="inline-answer-mold">
+            <div class="mold-boxes-row">
+              <div class="slot-box whole-slot ${game.focusSlot === 'whole' ? 'active-slot' : ''}" data-slot="whole">
+                ${v !== '' ? v : '<span class="slot-placeholder">?</span>'}
+              </div>
+            </div>
+            <span class="mold-tag">Whole Number</span>
+          </div>`;
+      }
+      if (q.mold === 'mixed') {
+        const vw = game.slots.whole, vn = game.slots.num, vd = game.slots.den;
+        return `
+          <div class="inline-answer-mold">
+            <div class="mold-boxes-row">
+              <div class="slot-box whole-slot ${game.focusSlot === 'whole' ? 'active-slot' : ''}" data-slot="whole">
+                ${vw !== '' ? vw : '<span class="slot-placeholder">?</span>'}
+              </div>
+              <div class="slot-frac-col">
+                <div class="slot-box ${game.focusSlot === 'num' ? 'active-slot' : ''}" data-slot="num">
+                  ${vn !== '' ? vn : '<span class="slot-placeholder">?</span>'}
+                </div>
+                <div class="slot-frac-bar"></div>
+                <div class="slot-box ${game.focusSlot === 'den' ? 'active-slot' : ''}" data-slot="den">
+                  ${vd !== '' ? vd : '<span class="slot-placeholder">?</span>'}
+                </div>
+              </div>
+            </div>
+            <span class="mold-tag">Mixed Number</span>
+          </div>`;
+      }
+      // Standard fraction [Top] / [Bottom]
+      const vn = game.slots.num, vd = game.slots.den;
+      const lbl = q.kind === 'toImproper' ? 'Improper Fraction' : (q.requireSimplified ? 'Simplified Fraction' : 'Fraction');
+      return `
+        <div class="inline-answer-mold">
+          <div class="slot-frac-col">
+            <div class="slot-box ${game.focusSlot === 'num' ? 'active-slot' : ''}" data-slot="num">
+              ${vn !== '' ? vn : '<span class="slot-placeholder">?</span>'}
+            </div>
+            <div class="slot-frac-bar"></div>
+            <div class="slot-box ${game.focusSlot === 'den' ? 'active-slot' : ''}" data-slot="den">
+              ${vd !== '' ? vd : '<span class="slot-placeholder">?</span>'}
+            </div>
+          </div>
+          <span class="mold-tag">${lbl}</span>
+        </div>`;
+    }
+
+    function renderEquationArea() {
+      const q = game.questions[game.idx];
+      const eqInline = $('equationInline');
+      const helpers = $('magicHelpersRow');
+
+      // Short 3-6 word crystal-clear guide banner!
+      if (q.kind === 'toImproper') {
+        $('guideText').textContent = q.mechanic === 'potions'
+          ? 'Tap the matching Improper Fraction!'
+          : 'Turn into an Improper Fraction (Top > Bottom)!';
+      } else if (q.kind === 'toMixed') {
+        $('guideText').textContent = q.mechanic === 'potions'
+          ? 'Tap the matching Mixed Number!'
+          : 'Turn into a Mixed Number (Whole + Fraction)!';
+      } else if (q.op === '÷' && !game.flipped) {
+        $('guideText').textContent = 'Division! Tap purple FLIP button first!';
+      } else if (q.mechanic === 'potions') {
+        $('guideText').textContent = 'Tap the right potion bottle!';
+      } else {
+        $('guideText').textContent = 'Fill the glowing [ ? ] boxes & tap ZAP EGG!';
+      }
+
+      if (q.kind === 'toImproper' || q.kind === 'toMixed') {
+        eqInline.innerHTML = `
+          ${termHTML(q.a)}
+          <span class="m-eq">=</span>
+          ${renderAnswerMoldHTML(q)}
+        `;
+        helpers.innerHTML = '';
+      } else {
+        const hasMixed = (q.a.w > 0 && q.a.n > 0) || (q.b.w > 0 && q.b.n > 0);
+        const isDiv = q.op === '÷';
+
+        const leftHTML = termHTML(q.a, game.converted, game.converted && q.a.w > 0 && q.a.n > 0);
+        let opSym = q.op;
+        let opCls = '';
+        let rightTerm = q.b;
+        let rightMorphed = false;
+
+        if (game.converted && rightTerm.w > 0 && rightTerm.n > 0) {
+          const impB = toImp(rightTerm);
+          rightTerm = { w: 0, n: impB.n, d: impB.d };
+          rightMorphed = true;
+        }
+        if (isDiv && game.flipped) {
+          opSym = '×';
+          opCls = 'flipped';
+          const impB = toImp(rightTerm);
+          rightTerm = { w: 0, n: impB.d, d: impB.n };
+          rightMorphed = true;
+        }
+
+        eqInline.innerHTML = `
+          ${leftHTML}
+          <span class="m-op ${opCls}">${opSym}</span>
+          ${termHTML(rightTerm, false, rightMorphed)}
+          <span class="m-eq">=</span>
+          ${renderAnswerMoldHTML(q)}
+        `;
+
+        let hBtns = '';
+        if (hasMixed) {
+          hBtns += `<button id="convertBtn" class="helper-btn helper-convert" type="button" ${game.converted ? 'disabled' : ''}>
+            ${game.converted ? '✓ Mixed → Improper!' : '⚡ Convert Mixed → Improper'}
+          </button>`;
+        }
+        if (isDiv) {
+          hBtns += `<button id="flipBtn" class="helper-btn helper-flip" type="button" ${game.flipped ? 'disabled' : ''}>
+            ${game.flipped ? '✓ Flipped! Now Multiply!' : '🔄 TAP TO FLIP! (÷ → ×)'}
+          </button>`;
+        }
+        helpers.innerHTML = hBtns;
+      }
+
+      // Bind inline slot clicks
+      eqInline.querySelectorAll('.slot-box').forEach(box => {
+        box.addEventListener('click', () => {
+          if (game.busy) return;
+          SFX.tap();
+          game.focusSlot = box.dataset.slot;
+          game.replaceOnNextDigit = false;
+          renderEquationArea();
+        });
+      });
+
+      const fBtn = $('flipBtn');
+      if (fBtn) {
+        fBtn.addEventListener('click', () => {
+          game.converted = true;
+          game.flipped = true;
+          SFX.flip();
+          renderEquationArea();
+        });
+      }
+      const cBtn = $('convertBtn');
+      if (cBtn) {
+        cBtn.addEventListener('click', () => {
+          game.converted = true;
+          SFX.flip();
+          renderEquationArea();
+        });
+      }
+    }
+
+    function renderInteractionArea() {
+      const q = game.questions[game.idx];
+      const pGrid = $('potionsChoiceGrid');
+      const padWrap = $('compactPadWrap');
+
+      if (q.mechanic === 'potions') {
+        padWrap.style.display = 'none';
+        pGrid.style.display = 'grid';
+        const showMixed = Boolean(q.dishDisplayMixed || q.kind === 'toMixed');
+        pGrid.innerHTML = q.choices.map((ch, idx) => `
+          <button type="button" class="potion-bottle-btn" data-idx="${idx}">
+            ${potionBottleMiniSVG(idx)}
+            <div class="potion-label-math">${potionLabelHTML(ch, showMixed)}</div>
+          </button>
+        `).join('');
+
+        pGrid.querySelectorAll('.potion-bottle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (game.busy) return;
+            const c = q.choices[parseInt(btn.dataset.idx, 10)];
+            if (c.correct) {
+              btn.classList.add('correct-bottle');
+              handleCorrectHit(btn);
+            } else {
+              btn.classList.add('wrong-bottle');
+              handleMistake(q);
+            }
+          });
+        });
+      } else {
+        pGrid.style.display = 'none';
+        padWrap.style.display = 'flex';
+      }
+    }
+
+    /* ================= NUMPAD & VALIDATION ================= */
+    function nextEmptyOrCycleSlot(q) {
+      const order = q.mold === 'whole' ? ['whole'] : (q.mold === 'mixed' ? ['whole', 'num', 'den'] : ['num', 'den']);
+      const curIdx = order.indexOf(game.focusSlot);
+      game.focusSlot = order[(curIdx + 1) % order.length];
+      game.replaceOnNextDigit = false;
+      renderEquationArea();
+    }
+
+    function pressPadKey(k) {
+      if (game.busy || !game.active) return;
+      const q = game.questions[game.idx];
+      if (q.mechanic !== 'pad') return;
+
+      SFX.tap();
+      if (k === 'next') {
+        nextEmptyOrCycleSlot(q);
+        return;
+      }
+      if (k === 'del') {
+        game.slots[game.focusSlot] = game.slots[game.focusSlot].slice(0, -1);
+        game.replaceOnNextDigit = false;
+        renderEquationArea();
+        return;
+      }
+      if (/^\d$/.test(k)) {
+        if (game.replaceOnNextDigit) {
+          game.slots[game.focusSlot] = k;
+          game.replaceOnNextDigit = false;
+        } else {
+          const cur = game.slots[game.focusSlot];
+          if (cur.length >= 3) return;
+          game.slots[game.focusSlot] = cur === '0' ? k : cur + k;
+        }
+
+        // Smart smooth auto-glide to the next empty box!
+        const expected = getExpectedSlots(q);
+        const nowVal = game.slots[game.focusSlot];
+        if (expected[game.focusSlot] && nowVal === expected[game.focusSlot]) {
+          const order = q.mold === 'whole' ? ['whole'] : (q.mold === 'mixed' ? ['whole', 'num', 'den'] : ['num', 'den']);
+          const nextEmpty = order.find(s => s !== game.focusSlot && game.slots[s] === '');
+          if (nextEmpty) game.focusSlot = nextEmpty;
+        }
+        renderEquationArea();
+      }
+    }
+
+    function getExpectedSlots(q) {
+      if (q.mold === 'whole') return { whole: String(q.ans.n) };
+      if (q.mold === 'mixed') {
+        const w = Math.floor(q.ans.n / q.ans.d);
+        const r = q.ans.n % q.ans.d;
+        return { whole: String(w), num: String(r), den: String(q.ans.d) };
+      }
+      return { num: String(q.ans.n), den: String(q.ans.d) };
+    }
+
+    function showBanner(type, html) {
+      const b = $('feedbackStrip');
+      b.className = `feedback-strip show ${type}`;
+      b.innerHTML = html;
+    }
+
+    function checkPadAnswer() {
+      if (game.busy || !game.active) return;
+      const q = game.questions[game.idx];
+      if (q.mechanic !== 'pad') return;
+
+      const { whole: rw, num: rn, den: rd } = game.slots;
+
+      // Smart friendly auto-jump if a box is still empty!
+      if (q.mold === 'whole' && rw === '') {
+        SFX.nudge();
+        showBanner('nudge', '👆 Tap a number to fill the glowing <strong>[ ? ]</strong> box!');
+        return;
+      }
+      if (q.mold === 'fraction') {
+        if (rn === '') {
+          game.focusSlot = 'num'; renderEquationArea();
+          SFX.nudge(); showBanner('nudge', '👆 Type the <strong>TOP</strong> number first!');
+          return;
+        }
+        if (rd === '') {
+          game.focusSlot = 'den'; renderEquationArea();
+          SFX.nudge(); showBanner('nudge', '👇 Now type the <strong>BOTTOM</strong> number!');
+          return;
+        }
+      }
+      if (q.mold === 'mixed') {
+        if (rw === '') { game.focusSlot = 'whole'; renderEquationArea(); SFX.nudge(); showBanner('nudge', '👆 Fill the big <strong>Whole</strong> number box!'); return; }
+        if (rn === '') { game.focusSlot = 'num'; renderEquationArea(); SFX.nudge(); showBanner('nudge', '👆 Now fill the <strong>Top</strong> fraction box!'); return; }
+        if (rd === '') { game.focusSlot = 'den'; renderEquationArea(); SFX.nudge(); showBanner('nudge', '👇 Now fill the <strong>Bottom</strong> fraction box!'); return; }
+      }
+
+      const w = q.mold === 'fraction' ? 0 : parseInt(rw, 10);
+      const n = q.mold === 'whole' ? 0 : parseInt(rn, 10);
+      const d = q.mold === 'whole' ? 1 : parseInt(rd, 10);
+
+      if (d === 0) {
+        SFX.nudge();
+        showBanner('nudge', '⚠️ Bottom number cannot be <strong>0</strong>!');
+        game.focusSlot = 'den';
+        game.replaceOnNextDigit = true;
+        renderEquationArea();
+        return;
+      }
+
+      const userTotalN = w * d + n;
+      const isEqual = (userTotalN * q.ans.d) === (q.ans.n * d);
+
+      if (!isEqual) {
+        game.replaceOnNextDigit = true;
+        handleMistake(q);
+        return;
+      }
+
+      // Mathematically EQUAL! Check form & simplification gently without taking hearts:
+      if (q.mold === 'mixed' && n >= d) {
+        SFX.nudge();
+        game.focusSlot = 'whole';
+        game.replaceOnNextDigit = true;
+        showBanner('nudge', `✨ Right value! Make sure the fraction top (<strong>${n}</strong>) is smaller than the bottom (<strong>${d}</strong>)!`);
+        return;
+      }
+
+      const g = q.mold === 'whole' ? 1 : gcd(n, d);
+      if (g > 1 && q.requireSimplified) {
+        SFX.nudge();
+        game.focusSlot = 'num';
+        game.replaceOnNextDigit = true;
+        showBanner('nudge', `✨ Equal value! Now <strong>simplify ${n}/${d}</strong> (divide top &amp; bottom by <strong>${g}</strong>)!`);
+        return;
+      }
+
+      handleCorrectHit($('zapEggBtn'));
+    }
+
+    function handleMistake(q) {
+      game.streak = 0;
+      game.mistakes += 1;
+      game.hearts = Math.max(1, game.hearts - 1);
+      SFX.oops();
+      renderStatusPills();
+
+      const card = $('mathArenaCard');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+
+      let tip = 'Tap <strong>💡 Hint</strong> for help!';
+      if (q.op === '÷' && !game.flipped) tip = 'Tap the purple <strong>🔄 TAP TO FLIP!</strong> button first!';
+      showBanner('err', `💭 Oops, try again! ${tip}`);
+    }
+
+    function shootBeamToEgg(sourceEl) {
+      const src = sourceEl ? sourceEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 40, height: 40 };
+      const dst = $('bigEggHolder').getBoundingClientRect();
+
+      const star = document.createElement('div');
+      star.className = 'magic-beam-star';
+      star.textContent = '⚡✨';
+      star.style.left = `${src.left + src.width / 2 - 18}px`;
+      star.style.top = `${src.top + src.height / 2 - 18}px`;
+      document.body.appendChild(star);
+
+      const dx = (dst.left + dst.width / 2) - (src.left + src.width / 2);
+      const dy = (dst.top + dst.height / 2) - (src.top + src.height / 2);
+
+      requestAnimationFrame(() => {
+        star.style.transform = `translate(${dx}px, ${dy}px) scale(1.4)`;
+        star.style.opacity = '0.2';
+      });
+
+      setTimeout(() => star.remove(), 500);
+    }
+
+    function handleCorrectHit(sourceEl) {
+      game.busy = true;
+      game.streak += 1;
+      state.solved += 1;
+      if (game.streak > state.bestStreak) state.bestStreak = game.streak;
+
+      const earned = 15 + Math.min(game.streak, 5) * 3;
+      state.gems += earned;
+      saveState();
+
+      SFX.zap(game.streak);
+      renderStatusPills();
+      refreshTopBar();
+      shootBeamToEgg(sourceEl);
+
+      showBanner('ok', `⚡ CRACK! <strong>+${earned} 💎</strong> ${game.streak >= 3 ? `🔥 Streak x${game.streak}!` : ''}`);
+
+      setTimeout(() => {
+        const total = game.questions.length;
+        const nextDone = game.idx + 1;
+        const holder = $('bigEggHolder');
+        holder.innerHTML = eggSVG(game.worldId, nextDone / total);
+        holder.classList.remove('hit');
+        void holder.offsetWidth;
+        holder.classList.add('hit');
+
+        $('crackProgressText').textContent = `⚡ ${nextDone} / ${total} Cracks`;
+        $('crackBarFill').style.width = `${Math.round((nextDone / total) * 100)}%`;
+        $('eggSpeechBubble').textContent = nextDone === total ? '🎉 HATCHING!!' : '💥 CRACK! Awesome shot!';
+      }, 360);
+
+      setTimeout(() => {
+        if (game.idx + 1 < game.questions.length) {
+          game.idx += 1;
+          renderQuestion();
+        } else {
+          finishLevel();
+        }
+      }, 1150);
+    }
+
+    function finishLevel() {
+      game.active = false;
+      SFX.hatch();
+      burstConfetti();
+
+      const w = WORLDS.find(x => x.id === game.worldId);
+      const stars = game.mistakes === 0 ? 3 : (game.mistakes <= 2 ? 2 : 1);
+      if (stars > (state.stars[w.id] || 0)) state.stars[w.id] = stars;
+      if (w.id >= state.unlocked && w.id < 6) state.unlocked = w.id + 1;
+
+      const bonusGems = stars * 25;
+      const bonusTreats = stars >= 2 ? 2 : 1;
+      state.gems += bonusGems;
+      state.treats += bonusTreats;
+
+      const isNew = !state.pets[w.petId];
+      if (isNew) {
+        state.pets[w.petId] = { name: w.petName, lv: 1, acc: 'none' };
+        state.newPetAlert = true;
+      }
+      state.selectedPet = w.petId;
+      saveState();
+      refreshTopBar();
+
+      const pet = getPet(w);
+      $('hatchTitle').textContent = isNew ? `You Rescued ${pet.name}!` : `${w.title} Cleared!`;
+      $('hatchStars').textContent = [1, 2, 3].map(i => (i <= stars ? '⭐' : '☆')).join('');
+      $('hatchArt').innerHTML = petSVG(w.petId, pet.acc);
+      $('hatchBio').textContent = w.bio;
+      $('hatchRewards').innerHTML = `
+        <span class="stat-pill stat-gems">+${bonusGems} 💎 Gems</span>
+        <span class="stat-pill stat-treats">+${bonusTreats} 🍓 Treats</span>
+      `;
+      $('hatchModal').classList.add('open');
+    }
+
+    /* ================= VISUAL HINT ENGINE ================= */
+    function pieSVG(filled, total, color = '#FF85A2') {
+      const r = 17, cx = 20, cy = 20;
+      if (total <= 1) {
+        return `<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="${filled ? color : '#FFF'}" stroke="#2B2D42" stroke-width="2"/></svg>`;
+      }
+      let s = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFF" stroke="#2B2D42" stroke-width="2"/>`;
+      for (let i = 0; i < Math.min(filled, total); i++) {
+        const a1 = (i / total) * Math.PI * 2 - Math.PI / 2;
+        const a2 = ((i + 1) / total) * Math.PI * 2 - Math.PI / 2;
+        const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+        const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+        s += `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${(1/total)>0.5?1:0},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${color}"/>`;
+      }
+      for (let i = 0; i < total; i++) {
+        const a = (i / total) * Math.PI * 2 - Math.PI / 2;
+        s += `<line x1="${cx}" y1="${cy}" x2="${(cx + r * Math.cos(a)).toFixed(1)}" y2="${(cy + r * Math.sin(a)).toFixed(1)}" stroke="#2B2D42" stroke-width="1.4"/>`;
+      }
+      return `<svg width="40" height="40" viewBox="0 0 40 40">${s}</svg>`;
+    }
+
+    function toggleHint() {
+      const box = $('hintBox');
+      if (box.classList.contains('open')) { box.classList.remove('open'); return; }
+      const q = game.questions[game.idx];
+      let html = '';
+
+      if (q.kind === 'toImproper') {
+        const m = q.a;
+        let pies = '';
+        for (let i = 0; i < m.w; i++) pies += pieSVG(m.d, m.d, '#A78BFA');
+        pies += pieSVG(m.n, m.d, '#FF85A2');
+        html = `<div>💡 <strong>Multiply • Add • Keep Bottom:</strong> (${m.w} × ${m.d}) + ${m.n} = <strong>${m.w * m.d + m.n}</strong> over <strong>${m.d}</strong>!</div>
+                <div class="pies-row">${pies}</div>`;
+      } else if (q.kind === 'toMixed') {
+        const w = Math.floor(q.a.n / q.a.d), rem = q.a.n % q.a.d;
+        let pies = '';
+        for (let i = 0; i < Math.min(w, 4); i++) pies += pieSVG(q.a.d, q.a.d, '#4ECDC4');
+        if (rem > 0) pies += pieSVG(rem, q.a.d, '#FBBF24');
+        html = `<div>💡 How many <strong>${q.a.d}</strong>s fit in <strong>${q.a.n}</strong>? ➔ <strong>${w}</strong> whole and <strong>${rem}/${q.a.d}</strong> left!</div>
+                <div class="pies-row">${pies}</div>`;
+      } else {
+        const A = toImp(q.a), B = toImp(q.b);
+        if (q.op === '+' || q.op === '−') {
+          const cd = (A.d * B.d) / gcd(A.d, B.d);
+          const na = A.n * (cd / A.d), nb = B.n * (cd / B.d);
+          html = A.d === B.d
+            ? `<div>💡 Same bottom (<strong>${A.d}</strong>)! Compute <strong>${A.n} ${q.op} ${B.n}</strong> over <strong>${A.d}</strong>.</div>`
+            : `<div>💡 Common bottom = <strong>${cd}</strong> ➔ <strong>${na}/${cd} ${q.op} ${nb}/${cd}</strong>!</div>`;
+        } else if (q.op === '×') {
+          html = `<div>💡 Multiply Top × Top (<strong>${A.n} × ${B.n} = ${A.n * B.n}</strong>) and Bottom × Bottom (<strong>${A.d} × ${B.d} = ${A.d * B.d}</strong>), then simplify!</div>`;
+        } else if (q.op === '÷') {
+          html = `<div>💡 <strong>Keep • Change • Flip:</strong> ${A.n}/${A.d} × <strong>${B.d}/${B.n}</strong> = ${A.n * B.d}/${A.d * B.n}, then simplify!</div>`;
+        }
+      }
+      box.innerHTML = html;
+      box.classList.add('open');
+    }
+
+    /* ================= MY PETS & DRESS-UP SHOP ================= */
+    function renderSanctuary() {
+      const th = THEMES.find(t => t.id === state.theme) || THEMES[0];
+      $('sanctuaryHabitat').className = `sanctuary-habitat ${th.cls}`;
+
+      $('themeChips').innerHTML = THEMES.map(t => {
+        const owned = state.ownedThemes.includes(t.id) || state.teacherMode;
+        return `<button type="button" class="theme-chip ${state.theme === t.id ? 'active' : ''}" data-t="${t.id}">
+          ${t.name} ${!owned ? `💎${t.cost}` : ''}
+        </button>`;
+      }).join('');
+
+      $('themeChips').querySelectorAll('.theme-chip').forEach(b => {
+        b.addEventListener('click', () => {
+          const tObj = THEMES.find(x => x.id === b.dataset.t);
+          const owned = state.ownedThemes.includes(tObj.id) || state.teacherMode;
+          if (owned) { SFX.tap(); state.theme = tObj.id; saveState(); renderSanctuary(); }
+          else if (state.gems >= tObj.cost) {
+            SFX.hatch(); state.gems -= tObj.cost; state.ownedThemes.push(tObj.id); state.theme = tObj.id;
+            saveState(); refreshTopBar(); renderSanctuary();
+          } else { SFX.oops(); alert(`Need 💎 ${tObj.cost} Gems! Play levels to earn more!`); }
+        });
+      });
+
+      $('petsFloor').innerHTML = WORLDS.map(w => {
+        const rescued = hasPet(w.petId);
+        const pet = getPet(w);
+        return `<div class="pet-slot ${rescued ? 'rescued' : ''} ${state.selectedPet === w.petId ? 'selected' : ''}" data-p="${w.petId}">
+          ${rescued ? petSVG(w.petId, pet.acc) : eggSVG(w.id, 0)}
+          <div style="font-size:0.8rem; font-weight:900;">${rescued ? pet.name : `Level ${w.id} Egg`}</div>
+          <div style="font-size:0.72rem; font-weight:800; color:var(--berry-dark);">${rescued ? `💖 Lv.${pet.lv}` : 'Locked'}</div>
+        </div>`;
+      }).join('');
+
+      $('petsFloor').querySelectorAll('.pet-slot').forEach(el => {
+        el.addEventListener('click', () => {
+          SFX.tap(); state.selectedPet = el.dataset.p; saveState(); renderSanctuary();
+        });
+      });
+
+      renderPetInspector();
+    }
+
+    function renderPetInspector() {
+      const card = $('petCareCard');
+      const w = WORLDS.find(x => x.petId === state.selectedPet) || WORLDS[0];
+      if (!hasPet(w.petId)) {
+        card.innerHTML = `
+          <div class="pet-spotlight">
+            ${eggSVG(w.id, 0)}
+            <h3 style="margin:4px 0 0;">${w.petName} Egg</h3>
+            <p style="margin:2px 0 0; font-size:0.85rem; color:var(--ink-body); font-weight:700; text-align:center;">
+              Beat <strong>Level ${w.id}: ${w.title}</strong> to hatch this pet!
+            </p>
+          </div>
+          <button id="jumpLvlBtn" class="btn-3d btn-berry" type="button" ${!isUnlocked(w.id) ? 'disabled' : ''}>
+            ${isUnlocked(w.id) ? `▶ Play Level ${w.id}` : `🔒 Beat Level ${w.id - 1} First`}
+          </button>`;
+        const jb = $('jumpLvlBtn');
+        if (jb && isUnlocked(w.id)) jb.addEventListener('click', () => startLevel(w.id));
+        return;
+      }
+
+      if (!state.pets[w.petId]) state.pets[w.petId] = { name: w.petName, lv: 1, acc: 'none' };
+      const pet = state.pets[w.petId];
+
+      card.innerHTML = `
+        <div class="pet-spotlight">
+          ${petSVG(w.petId, pet.acc)}
+          <div style="display:flex; align-items:center; gap:6px;">
+            <h3 style="margin:0;">${pet.name}</h3>
+            <button id="renameBtn" class="icon-btn" type="button" style="width:28px;height:28px;font-size:0.8rem;">✏️</button>
+          </div>
+          <div style="font-size:0.84rem; font-weight:900; color:var(--berry-dark);">💖 Friendship Lv.${pet.lv}</div>
+        </div>
+
+        <button id="feedBtn" class="btn-3d btn-mint" type="button">🍓 Feed Berry Treat (${state.treats} left)</button>
+
+        <div>
+          <div style="font-size:0.86rem; font-weight:900; margin-bottom:6px; display:flex; justify-content:space-between;">
+            <span>👑 Hats &amp; Accessories</span>
+            <span style="color:var(--sky-dark);">💎 ${state.gems}</span>
+          </div>
+          <div id="accGrid" class="acc-grid">
+            ${ACCESSORIES.map(a => {
+              const owned = state.ownedAcc.includes(a.id) || state.teacherMode;
+              const eq = pet.acc === a.id;
+              return `<button type="button" class="acc-btn ${eq ? 'equipped' : ''}" data-a="${a.id}">
+                <span>${a.icon} ${a.name}</span>
+                <span>${eq ? '✓' : (owned ? 'Wear' : `💎${a.cost}`)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+
+      $('renameBtn').addEventListener('click', () => {
+        const n = prompt('Pet Nickname:', pet.name);
+        if (n && n.trim()) { pet.name = n.trim().slice(0, 16); saveState(); renderSanctuary(); }
+      });
+
+      $('feedBtn').addEventListener('click', () => {
+        if (state.treats <= 0) { SFX.oops(); alert('Play any level to win more 🍓 Berry Treats!'); return; }
+        state.treats -= 1; pet.lv += 1; SFX.flip(); saveState(); refreshTopBar(); renderSanctuary();
+      });
+
+      $('accGrid').querySelectorAll('.acc-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const aObj = ACCESSORIES.find(x => x.id === b.dataset.a);
+          const owned = state.ownedAcc.includes(aObj.id) || state.teacherMode;
+          if (owned) { SFX.flip(); pet.acc = aObj.id; saveState(); renderSanctuary(); }
+          else if (state.gems >= aObj.cost) {
+            SFX.hatch(); state.gems -= aObj.cost; state.ownedAcc.push(aObj.id); pet.acc = aObj.id;
+            saveState(); refreshTopBar(); renderSanctuary();
+          } else { SFX.oops(); alert(`Need 💎 ${aObj.cost} Gems! Crack more eggs to earn gems!`); }
+        });
+      });
+    }
+
+    /* ================= CONFETTI & DIPLOMA ================= */
+    function openDiploma() {
+      $('dipPlayer').textContent = `${state.avatar} ${state.name || 'Star Keeper'}`;
+      $('dipStars').textContent = `⭐ ${totalStars()}/18 Stars`;
+      $('dipSolved').textContent = `🧪 ${state.solved} Solved`;
+      $('dipStreak').textContent = `🔥 Best Streak: ${state.bestStreak}`;
+      $('dipPetsRow').innerHTML = WORLDS.map(w => `<div style="width:58px;height:58px;">${petSVG(w.petId, getPet(w).acc)}</div>`).join('');
+      $('diplomaModal').classList.add('open');
+      SFX.hatch();
+      burstConfetti();
+    }
+
+    function burstConfetti() {
+      const cv = $('confettiCanvas'), c = cv.getContext('2d');
+      cv.width = window.innerWidth; cv.height = window.innerHeight;
+      const cols = ['#FF85A2', '#FFD166', '#4ECDC4', '#A78BFA', '#60A5FA'];
+      const pts = Array.from({ length: 70 }, () => ({
+        x: cv.width / 2 + (Math.random() - 0.5) * 200,
+        y: cv.height * 0.4,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -Math.random() * 11 - 3,
+        s: Math.random() * 7 + 5,
+        col: pick(cols)
+      }));
+      let f = 0;
+      function frame() {
+        c.clearRect(0, 0, cv.width, cv.height);
+        pts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.3;
+          c.fillStyle = p.col; c.fillRect(p.x, p.y, p.s, p.s * 0.7);
+        });
+        if (++f < 90) requestAnimationFrame(frame);
+        else c.clearRect(0, 0, cv.width, cv.height);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ================= EVENTS & KEYBOARD ================= */
+    function bindEvents() {
+      $('tabPlayBtn').addEventListener('click', () => { SFX.tap(); game.active = false; showView('viewMap'); });
+      $('tabPetsBtn').addEventListener('click', () => { SFX.tap(); game.active = false; showView('viewPets'); });
+      $('exitLevelBtn').addEventListener('click', () => { SFX.tap(); game.active = false; showView('viewMap'); });
+      $('hintBtn').addEventListener('click', () => { SFX.tap(); toggleHint(); });
+
+      $('muteBtn').addEventListener('click', () => {
+        const m = !SFX.isMuted(); SFX.setMuted(m);
+        $('muteBtn').textContent = m ? '🔇' : '🔊';
+      });
+
+      $('gearBtn').addEventListener('click', () => {
+        SFX.tap();
+        $('teacherToggleBtn').textContent = state.teacherMode ? 'ON ✓' : 'Enable';
+        $('teacherToggleBtn').className = `btn-3d ${state.teacherMode ? 'btn-mint' : 'btn-sky'}`;
+        $('settingsModal').classList.add('open');
+      });
+      $('closeSettingsBtn').addEventListener('click', () => $('settingsModal').classList.remove('open'));
+
+      $('teacherToggleBtn').addEventListener('click', () => {
+        state.teacherMode = !state.teacherMode;
+        SFX.flip(); saveState();
+        $('teacherToggleBtn').textContent = state.teacherMode ? 'ON ✓' : 'Enable';
+        $('teacherToggleBtn').className = `btn-3d ${state.teacherMode ? 'btn-mint' : 'btn-sky'}`;
+        refreshTopBar(); renderMap();
+        if ($('viewPets').classList.contains('active')) renderSanctuary();
+      });
+
+      $('resetAllBtn').addEventListener('click', () => {
+        if (confirm('Erase all saved progress and start fresh?')) {
+          localStorage.removeItem(SAVE_KEY);
+          state = defaultState();
+          $('settingsModal').classList.remove('open');
+          showView('viewMap');
+          openWelcome();
+        }
+      });
+
+      $('profileBtn').addEventListener('click', () => { SFX.tap(); openWelcome(); });
+      $('avatarRow').querySelectorAll('.av-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          SFX.tap();
+          $('avatarRow').querySelectorAll('.av-btn').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+        });
+      });
+
+      $('startPlayBtn').addEventListener('click', () => {
+        const sel = $('avatarRow').querySelector('.av-btn.selected');
+        state.avatar = sel ? sel.dataset.av : '🌸';
+        state.name = $('playerNameInput').value.trim() || 'Star Keeper';
+        SFX.flip(); saveState(); refreshTopBar();
+        $('welcomeModal').classList.remove('open');
+      });
+
+      document.querySelectorAll('.nkey').forEach(b => {
+        b.addEventListener('click', () => pressPadKey(b.dataset.k));
+      });
+      $('zapEggBtn').addEventListener('click', checkPadAnswer);
+
+      window.addEventListener('keydown', (e) => {
+        if (document.querySelector('.modal-backdrop.open')) {
+          if (e.key === 'Enter' && $('welcomeModal').classList.contains('open')) $('startPlayBtn').click();
+          return;
+        }
+        if (!game.active) return;
+        if (/^\d$/.test(e.key)) { e.preventDefault(); pressPadKey(e.key); }
+        else if (e.key === 'Backspace') { e.preventDefault(); pressPadKey('del'); }
+        else if (['Tab', '/', 'ArrowDown', 'ArrowUp', ' '].includes(e.key)) { e.preventDefault(); pressPadKey('next'); }
+        else if (e.key === 'Enter') { e.preventDefault(); checkPadAnswer(); }
+      });
+
+      $('goDressPetBtn').addEventListener('click', () => {
+        SFX.tap(); $('hatchModal').classList.remove('open'); showView('viewPets');
+      });
+      $('goNextLevelBtn').addEventListener('click', () => {
+        SFX.tap(); $('hatchModal').classList.remove('open');
+        if (game.worldId === 6 && state.stars[6] > 0) openDiploma();
+        else showView('viewMap');
+      });
+
+      $('diplomaTopBtn').addEventListener('click', openDiploma);
+      $('closeDiplomaBtn').addEventListener('click', () => $('diplomaModal').classList.remove('open'));
+    }
+
+    function openWelcome() {
+      $('welcomeHeroArt').innerHTML = petSVG('bunny', 'flower');
+      $('playerNameInput').value = state.name || '';
+      $('welcomeModal').classList.add('open');
+    }
+
+    /* ================= INIT ================= */
+    loadState();
+    bindEvents();
+    refreshTopBar();
+    renderMap();
+    if (!state.name) openWelcome();
+  </script>
+</body>
+</html>
